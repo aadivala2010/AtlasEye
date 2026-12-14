@@ -7,7 +7,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "AlxTWMnIWn0",
+  "id": "iRGsxtEjiJg",
   "title": "3rd HOUSE Inamuragasaki Rooftop West Inamuragasaki View",
   "source": "famelack",
   "country": "JP",
@@ -45,7 +45,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "uVB5ZDqY-g0",
+  "id": "hXR5sS9Aids",
   "title": "Aðaldalshraun Aurora & Heath Sky",
   "source": "famelack",
   "country": "IS",
@@ -130,8 +130,15 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "A6WupUqm-Uc",
-  "title": "Agdao Public Market New Salmonan School View",
+  "id": "YRE4Cy1jMtw",
+  "title": "Agdao Public Market Building 1 Aisle",
+  "source": "famelack",
+  "country": "PH",
+  "reason": "no-gazetteer-match-in-country"
+ },
+ {
+  "id": "CizfuRQTJFM",
+  "title": "Agdao Public Market Rose Store",
   "source": "famelack",
   "country": "PH",
   "reason": "no-gazetteer-match-in-country"
@@ -205,13 +212,6 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "n0J2BPFzLPQ",
-  "title": "Alberta Finch Feeder",
-  "source": "famelack",
-  "country": "CA",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
   "id": "mdOqWWUxIJw",
   "title": "Albir Beach",
   "source": "famelack",
@@ -266,14 +266,14 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "947a5SjijXw",
+  "id": "2OmX8nXBHbk",
   "title": "Allegheny Station",
   "source": "famelack",
   "country": "US",
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "2RsjrrmnsYc",
+  "id": "4oKDJ9OPX3o",
   "title": "Alliance Railcam at the Grade Crossing",
   "source": "famelack",
   "country": "US",
@@ -445,7 +445,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "E3xz7Vc16kQ",
+  "id": "wgwY2lsw9u4",
   "title": "Animal Adventure Park Tigers",
   "source": "famelack",
   "country": "US",
@@ -546,13 +546,6 @@
   "title": "Arise Hotel Golden Horn",
   "source": "famelack",
   "country": "TR",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "hN5KmJxuCXU",
-  "title": "Arisha Terraces Construction",
-  "source": "famelack",
-  "country": "AE",
   "reason": "no-gazetteer-match-in-country"
  },
  {
@@ -814,13 +807,6 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "yRxNgQ6y6wU",
-  "title": "Avenida Centenario",
-  "source": "famelack",
-  "country": "CL",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
   "id": "U9YCYQe-VvE",
   "title": "Avenida Chile, Llolleo",
   "source": "famelack",
@@ -868,7 +854,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "u41y54UgfDo",
+  "id": "gAt2rtwHAKA",
   "title": "Bab Al Qasr Resort Residence 19",
   "source": "famelack",
   "country": "AE",
@@ -967,7 +953,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "S_1G1i3kzNU",
+  "id": "yGoh-LUXFB4",
   "title": "Baix Guinardó",
   "source": "famelack",
   "country": "ES",
@@ -1124,7 +1110,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "Y53K1dakbw0",
+  "id": "Aw34G6-pAJo",
   "title": "Barn Owl Nest Cam",
   "source": "famelack",
   "country": "ES",
@@ -1290,13 +1276,6 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "mcwNJM9qrCs",
-  "title": "Bektaş Yaylası",
-  "source": "famelack",
-  "country": "TR",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
   "id": "w6OiGEdUuY0",
   "title": "Belle Plaine Museum Railcam",
   "source": "famelack",
@@ -1316,7 +1295,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "x95pc4sqfPw",
+  "id": "3kV0f_O-FIg",
   "title": "Belvidere Spring Creek Model Trains",
   "source": "famelack",
   "country": "US",
@@ -1755,13 +1734,6 @@
   }
  },
  {
-  "id": "ycvhAfgbWbo",
-  "title": "Boztekke Village Panorama",
-  "source": "famelack",
-  "country": "TR",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
   "id": "8hgQsI1CfsY",
   "title": "Bran Castle",
   "source": "famelack",
@@ -1892,18 +1864,6 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "55AbWf6RzHs",
-  "title": "Brownville Bird & Deer Feeder Ground View",
-  "source": "famelack",
-  "country": "US",
-  "reason": "ambiguous-name:brownville",
-  "best": {
-   "matched": "brownville",
-   "place": "Brownville, New Jersey, US",
-   "confidence": 0
-  }
- },
- {
   "id": "DZATg9PUOHk",
   "title": "Brownville Deer Feeder PTZ",
   "source": "famelack",
@@ -1937,13 +1897,6 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "7k7RTdANPqM",
-  "title": "Buckhead Skyline Panorama",
-  "source": "famelack",
-  "country": "US",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
   "id": "4eVi8X0FJRU",
   "title": "Bucur Fountain, Unirii Square",
   "source": "famelack",
@@ -1965,7 +1918,7 @@
   "reason": "misplaced"
  },
  {
-  "id": "TJ7VDkaYNmE",
+  "id": "c_s61o7j7Kk",
   "title": "Burlington Doug's Auto Railcam",
   "source": "famelack",
   "country": "US",
@@ -2024,14 +1977,14 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "LIOtlT6K-OE",
+  "id": "ZrlfU5_EcvQ",
   "title": "Cabra Road",
   "source": "famelack",
   "country": "IE",
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "Fu7F6KKTO0s",
+  "id": "ipPwfwbUnPM",
   "title": "Cabra Road East",
   "source": "famelack",
   "country": "IE",
@@ -2059,7 +2012,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "wU1YP-GuGgg",
+  "id": "yKrOVnitqNo",
   "title": "Cajon Pass",
   "source": "famelack",
   "country": "US",
@@ -2104,6 +2057,18 @@
  {
   "id": "ovYQ26GqWRQ",
   "title": "Cala Fornells Beach",
+  "source": "famelack",
+  "country": "ES",
+  "reason": "below-threshold",
+  "best": {
+   "matched": "cala",
+   "place": "Cala, Andalusia, ES",
+   "confidence": 0.536
+  }
+ },
+ {
+  "id": "OeqSOmKwrAU",
+  "title": "Cala Fornells Coastal View",
   "source": "famelack",
   "country": "ES",
   "reason": "below-threshold",
@@ -2178,20 +2143,6 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "1sOfMxQtzN4",
-  "title": "Camp Baldarin, Punta Križa",
-  "source": "famelack",
-  "country": "HR",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "Ec5vOErpPSo",
-  "title": "Camp Bijar",
-  "source": "famelack",
-  "country": "HR",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
   "id": "a2HE5M4YxSE",
   "title": "Camp Čikat",
   "source": "famelack",
@@ -2232,7 +2183,7 @@
   }
  },
  {
-  "id": "Gku_mSvCB8o",
+  "id": "9LPzrbyQ1dg",
   "title": "Campus Point Surf",
   "source": "famelack",
   "country": "US",
@@ -2293,6 +2244,18 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
+  "id": "Ox2pInnlhMg",
+  "title": "Cape Canaveral Rocket Launch from Indian River",
+  "source": "famelack",
+  "country": "US",
+  "reason": "ambiguous:cape canaveral|indian river",
+  "best": {
+   "matched": "cape canaveral",
+   "place": "Cape Canaveral, Florida, US",
+   "confidence": 0.821
+  }
+ },
+ {
   "id": "_OeFhA2XqqA",
   "title": "Cape Cod Canal from Maritime Academy",
   "source": "famelack",
@@ -2309,6 +2272,13 @@
  {
   "id": "xROnFN6dIZQ",
   "title": "Cape Porpoise",
+  "source": "famelack",
+  "country": "US",
+  "reason": "no-gazetteer-match-in-country"
+ },
+ {
+  "id": "4HPzofohTuo",
+  "title": "Cape Porpoise Harbor",
   "source": "famelack",
   "country": "US",
   "reason": "no-gazetteer-match-in-country"
@@ -2340,7 +2310,7 @@
   }
  },
  {
-  "id": "INLg3eLye8o",
+  "id": "iTGjXzyPnIg",
   "title": "Caribbean Beach Lounge Music Cam",
   "source": "famelack",
   "country": "NL",
@@ -2361,14 +2331,14 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "ErZlp8ErMIE",
+  "id": "BHC0n7vrIEU",
   "title": "Castro Street Cam 1",
   "source": "famelack",
   "country": "US",
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "DevIp7I-Oqw",
+  "id": "_SyVRQqS9Bk",
   "title": "Cat Inn Hotel",
   "source": "famelack",
   "country": "CZ",
@@ -2459,7 +2429,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "emy1u-0xR54",
+  "id": "_KT44xQ5nXs",
   "title": "Centro Sobradinho RS",
   "source": "famelack",
   "country": "BR",
@@ -2520,6 +2490,13 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
+  "id": "imRFAb5Nm7Q",
+  "title": "Charter Group Birdcams Multi-Cam",
+  "source": "famelack",
+  "country": "IL",
+  "reason": "no-gazetteer-match-in-country"
+ },
+ {
   "id": "Jv_2vPCbZUo",
   "title": "Chaweng Beach Street View",
   "source": "famelack",
@@ -2560,7 +2537,7 @@
   }
  },
  {
-  "id": "mipOAPioCQg",
+  "id": "LnUVETXfZqI",
   "title": "Chesterman Beach, Tofino",
   "source": "famelack",
   "country": "CA",
@@ -2572,7 +2549,7 @@
   }
  },
  {
-  "id": "zKD1KFMcydQ",
+  "id": "xPkAE8iCvLw",
   "title": "Chevy Chase, Lexington",
   "source": "famelack",
   "country": "US",
@@ -2605,7 +2582,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "NQIT9OOHaQs",
+  "id": "01GHOjGK7TI",
   "title": "Chocorua Lake & Mount Chocorua",
   "source": "famelack",
   "country": "US",
@@ -2760,7 +2737,7 @@
   }
  },
  {
-  "id": "jLMl3skM3ws",
+  "id": "Vj9EmEZMJhg",
   "title": "Colfax Railroad",
   "source": "famelack",
   "country": "US",
@@ -2779,7 +2756,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "YBXFDk9bs1Y",
+  "id": "m5RwK7WId60",
   "title": "Collins Avenue Street Cam",
   "source": "famelack",
   "country": "US",
@@ -2906,17 +2883,10 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "Oxd6raAA-Ag",
+  "id": "xkaeA0S_Vn8",
   "title": "Costanera Center & Sanhattan Skyline",
   "source": "famelack",
   "country": "CL",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "iNUV4xm3Ft4",
-  "title": "Court Avenue District",
-  "source": "famelack",
-  "country": "US",
   "reason": "no-gazetteer-match-in-country"
  },
  {
@@ -2932,7 +2902,7 @@
   }
  },
  {
-  "id": "AaTf07Lvz1A",
+  "id": "yQmKtrJGHTM",
   "title": "Cowboy Coaster & Alpine Slide",
   "source": "famelack",
   "country": "US",
@@ -3012,7 +2982,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "ZlO_1P-yo3Q",
+  "id": "RXbAhJwvWRE",
   "title": "Cristo Acolhedor, Sobradinho",
   "source": "famelack",
   "country": "BR",
@@ -3141,13 +3111,6 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "p37_HUqmRm4",
-  "title": "D'Family BarberShop, Agdao",
-  "source": "famelack",
-  "country": "PH",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
   "id": "ECfBCFozPlM",
   "title": "Daggett Railway",
   "source": "famelack",
@@ -3190,7 +3153,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "x4iZoHGM4dA",
+  "id": "SMwU3fE2-DA",
   "title": "De Mortel Tawny Owl Outdoor Nest Box",
   "source": "famelack",
   "country": "NL",
@@ -3242,14 +3205,7 @@
   }
  },
  {
-  "id": "NWmfuogHiRg",
-  "title": "Del Rio Veterans Boulevard",
-  "source": "famelack",
-  "country": "MX",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "5c37u8e5_cc",
+  "id": "44tE1UjkChY",
   "title": "Delta Yacht",
   "source": "famelack",
   "country": "NL",
@@ -3289,7 +3245,7 @@
   }
  },
  {
-  "id": "wLpldKJ8sdQ",
+  "id": "dmLw6WVKZA8",
   "title": "DFW Airport East",
   "source": "famelack",
   "country": "US",
@@ -3303,7 +3259,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "GZ8MwCX_n14",
+  "id": "LMQIGSohTSk",
   "title": "Diamond Bridge",
   "source": "famelack",
   "country": "KR",
@@ -3644,19 +3600,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "qi6QKB-sJRI",
-  "title": "Driggs Habitat & Teton Valley View",
-  "source": "famelack",
-  "country": "US",
-  "reason": "below-threshold",
-  "best": {
-   "matched": "driggs",
-   "place": "Driggs, Idaho, US",
-   "confidence": 0.623
-  }
- },
- {
-  "id": "OMA4uS6K9Qg",
+  "id": "jCBmsJkWmbc",
   "title": "Drniš Panorama",
   "source": "famelack",
   "country": "HR",
@@ -4179,13 +4123,6 @@
   }
  },
  {
-  "id": "G8RIAgPxaMc",
-  "title": "Ferry Building & Bay Bridge",
-  "source": "famelack",
-  "country": "US",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
   "id": "6BnkGdKdBD4",
   "title": "Ferry Terminal, Vlieland",
   "source": "famelack",
@@ -4365,7 +4302,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "pXJ59QfFlOY",
+  "id": "Wmk_-Y0_OVM",
   "title": "Friends of Felines Rescue Center",
   "source": "famelack",
   "country": "US",
@@ -4419,7 +4356,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "JmrzmmUD_es",
+  "id": "JhCKC32Af98",
   "title": "Furball Farm Cat Sanctuary",
   "source": "famelack",
   "country": "US",
@@ -4433,7 +4370,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "3pb-uFllzsk",
+  "id": "mquodmQFMfk",
   "title": "Galeão International Airport",
   "source": "famelack",
   "country": "BR",
@@ -4534,13 +4471,6 @@
   }
  },
  {
-  "id": "7YzEdt-920I",
-  "title": "Geesteren Barn Owl Nest",
-  "source": "famelack",
-  "country": "NL",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
   "id": "yMSc-qqW3To",
   "title": "Geirangerfjord Cruise Port",
   "source": "famelack",
@@ -4588,6 +4518,13 @@
   }
  },
  {
+  "id": "YgjTDV_qyr8",
+  "title": "Georgica Jetty",
+  "source": "famelack",
+  "country": "US",
+  "reason": "no-gazetteer-match-in-country"
+ },
+ {
   "id": "3bc9QzqjCF8",
   "title": "Germany Now",
   "source": "famelack",
@@ -4618,6 +4555,13 @@
  {
   "id": "8PHA8Ti4ids",
   "title": "Glaslyn Osprey Nest 1",
+  "source": "famelack",
+  "country": "GB",
+  "reason": "no-gazetteer-match-in-country"
+ },
+ {
+  "id": "l98p6IOG060",
+  "title": "Glaslyn Osprey Nest 2",
   "source": "famelack",
   "country": "GB",
   "reason": "no-gazetteer-match-in-country"
@@ -4654,7 +4598,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "O8TxpYWJP4A",
+  "id": "HqWk3JjpHtE",
   "title": "Goio-Ên & Uruguay River",
   "source": "famelack",
   "country": "BR",
@@ -4677,6 +4621,13 @@
  {
   "id": "Ff3q24jAnuM",
   "title": "Golden Spike Tower East",
+  "source": "famelack",
+  "country": "US",
+  "reason": "no-gazetteer-match-in-country"
+ },
+ {
+  "id": "BZRPizGGDhA",
+  "title": "Goldy's Farm Arena",
   "source": "famelack",
   "country": "US",
   "reason": "no-gazetteer-match-in-country"
@@ -4741,29 +4692,8 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "eHL_FJOoVTE",
-  "title": "Grand Targhee Resort Base Plaza",
-  "source": "famelack",
-  "country": "US",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "fQiA_DZT0cE",
+  "id": "h5l7GbpXV_U",
   "title": "Grand Targhee Resort Dreamcatcher Base",
-  "source": "famelack",
-  "country": "US",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "B4KTi91qL-4",
-  "title": "Grand Targhee Resort Stick of Truth",
-  "source": "famelack",
-  "country": "US",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "a5jEZeNTAsE",
-  "title": "Grand Targhee Resort Summit",
   "source": "famelack",
   "country": "US",
   "reason": "no-gazetteer-match-in-country"
@@ -4776,7 +4706,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "tZ0R6OBCiXI",
+  "id": "StRUYGKdvlk",
   "title": "Grant County Courthouse",
   "source": "famelack",
   "country": "US",
@@ -4801,13 +4731,6 @@
   "title": "Grassy Flats Resort & Beach Club",
   "source": "famelack",
   "country": "US",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "Eukw5UWwWZg",
-  "title": "Grauerort Fortress",
-  "source": "famelack",
-  "country": "DE",
   "reason": "no-gazetteer-match-in-country"
  },
  {
@@ -5032,13 +4955,6 @@
   "title": "Ha Ling Peak Over the Drake Inn",
   "source": "famelack",
   "country": "CA",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "L8i9G8jhWao",
-  "title": "Hagafell Volcano",
-  "source": "famelack",
-  "country": "IS",
   "reason": "no-gazetteer-match-in-country"
  },
  {
@@ -5358,7 +5274,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "RRrizxBud1A",
+  "id": "j8TnHN5RfpI",
   "title": "Historic Port de la Darse Harbour",
   "source": "famelack",
   "country": "FR",
@@ -5426,7 +5342,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "x8BI9xEeuQU",
+  "id": "DWXQgIbqZ_g",
   "title": "Holy Dormition Pochaiv Lavra",
   "source": "famelack",
   "country": "UA",
@@ -5510,6 +5426,13 @@
   "title": "Hotel Kohlerhof South View",
   "source": "famelack",
   "country": "AT",
+  "reason": "no-gazetteer-match-in-country"
+ },
+ {
+  "id": "MAef2RgpwRQ",
+  "title": "Hotel Margaret Porat",
+  "source": "famelack",
+  "country": "HR",
   "reason": "no-gazetteer-match-in-country"
  },
  {
@@ -5673,7 +5596,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "Dy2jzydWnSY",
+  "id": "vLFCDm6tKlg",
   "title": "Illinois Railway Museum Barn 9",
   "source": "famelack",
   "country": "US",
@@ -5743,7 +5666,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "v0HTHqijsm0",
+  "id": "jfejvbsnnDs",
   "title": "International Space Station",
   "source": "famelack",
   "country": "US",
@@ -5790,7 +5713,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "ROboUHfPUrU",
+  "id": "1NnJYU17ulc",
   "title": "ISS Earth & Interior View",
   "source": "famelack",
   "country": "US",
@@ -5814,7 +5737,7 @@
   }
  },
  {
-  "id": "M3HKLzjvKPc",
+  "id": "zY-ep8L9KGQ",
   "title": "ISS Forward View",
   "source": "famelack",
   "country": "US",
@@ -6022,7 +5945,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "ZUAMC7nZDfA",
+  "id": "4pZ_HClsmdA",
   "title": "Kamenjak Polje Bay",
   "source": "famelack",
   "country": "HR",
@@ -6134,7 +6057,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "TLi5ZJgXOYI",
+  "id": "VNa9LZjlas8",
   "title": "Kelso",
   "source": "famelack",
   "country": "US",
@@ -6153,7 +6076,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "zAsVXnhIRp0",
+  "id": "Nox5315gNNU",
   "title": "Kensington & Allegheny El Cam",
   "source": "famelack",
   "country": "US",
@@ -6165,7 +6088,7 @@
   }
  },
  {
-  "id": "Ik2-31u5fow",
+  "id": "v_qO_27aAUM",
   "title": "Kensington Avenue Street Cam",
   "source": "famelack",
   "country": "US",
@@ -6304,7 +6227,7 @@
   }
  },
  {
-  "id": "hLswXWRyiJA",
+  "id": "vcIzz0n7xWk",
   "title": "Kishamichi Promenade",
   "source": "famelack",
   "country": "JP",
@@ -6329,13 +6252,6 @@
   "title": "Kitinen River North View",
   "source": "famelack",
   "country": "FI",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "LgZYp9X2LFs",
-  "title": "Kitkat Playroom",
-  "source": "famelack",
-  "country": "US",
   "reason": "no-gazetteer-match-in-country"
  },
  {
@@ -6405,6 +6321,13 @@
   }
  },
  {
+  "id": "fL6aY9-1csk",
+  "title": "Kohoku Parking Area on the Tomei Expressway",
+  "source": "famelack",
+  "country": "JP",
+  "reason": "no-gazetteer-match-in-country"
+ },
+ {
   "id": "FwkM8B3ZiPQ",
   "title": "Kråkenes Lighthouse Sea View",
   "source": "famelack",
@@ -6461,7 +6384,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "P-KNTUPD_xI",
+  "id": "G2RDxdrus7I",
   "title": "Kusatsu Onsen Town Panorama",
   "source": "famelack",
   "country": "JP",
@@ -6612,7 +6535,7 @@
   }
  },
  {
-  "id": "SdYEkZzPMXs",
+  "id": "SdfbRN1xcYo",
   "title": "Lagoon 4 Osprey Nest at Rutland Water",
   "source": "famelack",
   "country": "GB",
@@ -6687,7 +6610,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "dDL60dH6oUw",
+  "id": "KXME6F1i5QA",
   "title": "Lake Ohrid from Cuba Libre Beach",
   "source": "famelack",
   "country": "MK",
@@ -6716,13 +6639,6 @@
    "place": "Lake Shore, Maryland, US",
    "confidence": 0
   }
- },
- {
-  "id": "Lk0Z5ExUWL0",
-  "title": "Lake Tahoe",
-  "source": "famelack",
-  "country": "US",
-  "reason": "no-gazetteer-match-in-country"
  },
  {
   "id": "YkIUZjVlhv4",
@@ -6767,7 +6683,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "_Mk_Oogs0lc",
+  "id": "1c3NM6_pbGY",
   "title": "Las Merindades Amphibian Pond",
   "source": "famelack",
   "country": "ES",
@@ -6788,7 +6704,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "Cy3DvkdPUB0",
+  "id": "L-2cIRF6nGE",
   "title": "Las Tablas de Daimiel National Park",
   "source": "famelack",
   "country": "ES",
@@ -6875,7 +6791,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "572sFhjcWjs",
+  "id": "sYUA5cZfb2Y",
   "title": "Le Morne",
   "source": "famelack",
   "country": "MU",
@@ -7127,18 +7043,6 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "T7YOHk9wGIg",
-  "title": "Littleton View toward Franconia Notch",
-  "source": "famelack",
-  "country": "US",
-  "reason": "ambiguous:littleton|franconia",
-  "best": {
-   "matched": "littleton",
-   "place": "Littleton, Colorado, US",
-   "confidence": 0.813
-  }
- },
- {
   "id": "DliL9uMtPrI",
   "title": "Liushishi Mountain",
   "source": "famelack",
@@ -7278,7 +7182,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "MHk-FxPNHGM",
+  "id": "ZAXIlJsoadU",
   "title": "Los Muertos Beach",
   "source": "famelack",
   "country": "MX",
@@ -7495,13 +7399,6 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "CzoaZyGqUsE",
-  "title": "Madeline Island Yacht Club",
-  "source": "famelack",
-  "country": "US",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
   "id": "GSxpCbXsvtI",
   "title": "Magellanic Penguin Habitat",
   "source": "famelack",
@@ -7544,14 +7441,14 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "om4lt0i8FFU",
+  "id": "b83P7XHmViA",
   "title": "Maho Beach Plane Spotting",
   "source": "famelack",
   "country": "SX",
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "KpabZIjvpyY",
+  "id": "ImyN-WaBKuQ",
   "title": "Main Street at the Center Theatre",
   "source": "famelack",
   "country": "US",
@@ -7713,7 +7610,7 @@
   }
  },
  {
-  "id": "Md2IBisJhic",
+  "id": "CLq3R4HjZxk",
   "title": "Manchester Peregrine Falcon Nest 1",
   "source": "famelack",
   "country": "US",
@@ -7786,13 +7683,6 @@
  {
   "id": "CmtuOVxcKRo",
   "title": "Maria's Store at Agdao Public Market",
-  "source": "famelack",
-  "country": "PH",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "gM6vYZrTubo",
-  "title": "Maria's Store Other Angle, Agdao Market",
   "source": "famelack",
   "country": "PH",
   "reason": "no-gazetteer-match-in-country"
@@ -7950,6 +7840,13 @@
   "title": "Masai Mara Mara River Crossing",
   "source": "famelack",
   "country": "KE",
+  "reason": "no-gazetteer-match-in-country"
+ },
+ {
+  "id": "G1cQ9RAVtrs",
+  "title": "Masjid Al Haram",
+  "source": "famelack",
+  "country": "SA",
   "reason": "no-gazetteer-match-in-country"
  },
  {
@@ -8347,7 +8244,7 @@
   }
  },
  {
-  "id": "Sjt7e4GgJjQ",
+  "id": "otDz1nets90",
   "title": "Montedarena Beach Weather",
   "source": "famelack",
   "country": "IT",
@@ -8606,56 +8503,56 @@
   }
  },
  {
-  "id": "kVAkrDlvnsg",
+  "id": "4Y52R7M_aH0",
   "title": "Mountain High Borderline",
   "source": "famelack",
   "country": "US",
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "XBx43stBJtw",
+  "id": "58cTDjhnqBk",
   "title": "Mountain High Bullwheel",
   "source": "famelack",
   "country": "US",
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "ZlZVz3uE5mY",
+  "id": "z52GD2J2IA0",
   "title": "Mountain High East Summit",
   "source": "famelack",
   "country": "US",
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "9qE4pz9NLB4",
+  "id": "OicMR8by9XQ",
   "title": "Mountain High North Lodge",
   "source": "famelack",
   "country": "US",
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "U_R2lmNeI6c",
+  "id": "LNYP-xJQRvE",
   "title": "Mountain High Upper Chisolm",
   "source": "famelack",
   "country": "US",
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "Kzwhp7hWdWA",
+  "id": "wERYKNSUFAA",
   "title": "Mountain High West Base",
   "source": "famelack",
   "country": "US",
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "iwmEDKMpnlw",
+  "id": "xSqlQHSc6hA",
   "title": "Mountain High Yeti Snow Play",
   "source": "famelack",
   "country": "US",
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "7JvA7URIUfo",
+  "id": "a9u9UM28XuE",
   "title": "Mountain View Bird Feeder",
   "source": "famelack",
   "country": "CA",
@@ -8974,13 +8871,6 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "IOXiBoQHc1g",
-  "title": "Neptune Luxury Resort, Mastichari",
-  "source": "famelack",
-  "country": "GR",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
   "id": "I2Z2AJrR1xo",
   "title": "Neustadt West Side Harbour",
   "source": "famelack",
@@ -9033,7 +8923,7 @@
   }
  },
  {
-  "id": "dKI_sYiiY7Y",
+  "id": "c6P0_rRyisE",
   "title": "New London Railyard and Harbor View",
   "source": "famelack",
   "country": "US",
@@ -9313,6 +9203,13 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
+  "id": "VmiLgDoovqM",
+  "title": "Notre-Dame & Seine River",
+  "source": "famelack",
+  "country": "FR",
+  "reason": "no-gazetteer-match-in-country"
+ },
+ {
   "id": "szJv5XmNICI",
   "title": "NS Lehigh Line Railcam",
   "source": "famelack",
@@ -9348,7 +9245,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "uoHZvqmyiig",
+  "id": "IU0_Lq6zg5o",
   "title": "Obor Square",
   "source": "famelack",
   "country": "RO",
@@ -9438,7 +9335,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "vM5RkLiSn5E",
+  "id": "2juaHARzTCg",
   "title": "Ohashi Bridge",
   "source": "famelack",
   "country": "JP",
@@ -9459,7 +9356,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "7uT0izIZpD4",
+  "id": "SN9pptcuLmM",
   "title": "Ōjana Intersection on Route 58",
   "source": "famelack",
   "country": "JP",
@@ -9525,7 +9422,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "KGacn9vTlis",
+  "id": "uo1A1zd8-gw",
   "title": "Olavinlinna Castle",
   "source": "famelack",
   "country": "FI",
@@ -9574,7 +9471,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "rL13vXguMDw",
+  "id": "ajTl0oJTsOE",
   "title": "Onawa DreamDirt Real Estate",
   "source": "famelack",
   "country": "US",
@@ -9647,14 +9544,14 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "l5QokqEVmHw",
+  "id": "OHjsfY9IVJg",
   "title": "Osprey Nest Cam at Rutland Water",
   "source": "famelack",
   "country": "GB",
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "x2iL6v2svok",
+  "id": "ZBikVPz3P0c",
   "title": "Osprey Nest Loch of the Lowes",
   "source": "famelack",
   "country": "GB",
@@ -9873,7 +9770,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "Nhv1R0joueg",
+  "id": "VZYVr9GfBu0",
   "title": "Paris Dan Cummins Weather Cam",
   "source": "famelack",
   "country": "US",
@@ -9902,13 +9799,6 @@
    "place": "Parkville, Maryland, US",
    "confidence": 0
   }
- },
- {
-  "id": "ORXTMvi90cc",
-  "title": "Paşakonağı Plateau",
-  "source": "famelack",
-  "country": "TR",
-  "reason": "no-gazetteer-match-in-country"
  },
  {
   "id": "IcvugJWPXz8",
@@ -9951,7 +9841,7 @@
   }
  },
  {
-  "id": "A36ysN816Yg",
+  "id": "ZPbQHQNKFY0",
   "title": "Paul do Mar",
   "source": "famelack",
   "country": "PT",
@@ -10003,7 +9893,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "Tr0paC-8_JQ",
+  "id": "eNcY4-a79kI",
   "title": "Pawlins City Park",
   "source": "famelack",
   "country": "US",
@@ -10017,14 +9907,14 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "Y-VTyuT4X38",
+  "id": "bFxw08oBkJs",
   "title": "Pawlins Paw-Chatrain",
   "source": "famelack",
   "country": "US",
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "zvGFYr9Xnqo",
+  "id": "we9hhKLnHdo",
   "title": "Pawlins Petite Pups",
   "source": "famelack",
   "country": "US",
@@ -10080,7 +9970,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "8drVFNIDcT4",
+  "id": "JsUa7w2iVvE",
   "title": "Pawlins Splash Pad",
   "source": "famelack",
   "country": "US",
@@ -10287,6 +10177,13 @@
   }
  },
  {
+  "id": "tLrIPGUV3I0",
+  "title": "Piazza Venezia & Vittoriano",
+  "source": "famelack",
+  "country": "IT",
+  "reason": "no-gazetteer-match-in-country"
+ },
+ {
   "id": "CMdvAF7mPwg",
   "title": "Pico Tres Mares Summit",
   "source": "famelack",
@@ -10390,36 +10287,17 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "EUo7zZcm0TA",
+  "id": "iFDJbMMMKuw",
   "title": "Playa de Las Canteras",
   "source": "famelack",
   "country": "ES",
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "mxfelXmWtCA",
-  "title": "Playa de Muro Beach, Mallorca",
-  "source": "famelack",
-  "country": "ES",
-  "reason": "ambiguous-name:muro",
-  "best": {
-   "matched": "muro",
-   "place": "Muro del Alcoy, Valencia, ES",
-   "confidence": 0
-  }
- },
- {
   "id": "1Q_H72SYOjs",
   "title": "Playa del Cura Beach",
   "source": "famelack",
   "country": "ES",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "W2W-xNmQjhk",
-  "title": "Playacar Beach",
-  "source": "famelack",
-  "country": "MX",
   "reason": "no-gazetteer-match-in-country"
  },
  {
@@ -10437,7 +10315,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "SLvOttPCHz8",
+  "id": "gdvIf1oDHmA",
   "title": "Plaza de Armas Querétaro",
   "source": "famelack",
   "country": "MX",
@@ -10560,7 +10438,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "jnC6rcsFJjQ",
+  "id": "5rxQH4q7vRs",
   "title": "Port d'Andratx La Mola",
   "source": "famelack",
   "country": "ES",
@@ -10588,13 +10466,6 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "D38HQbFbMzs",
-  "title": "Port Isaac",
-  "source": "famelack",
-  "country": "GB",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
   "id": "FRuiFjDeZek",
   "title": "Port St Laurent du Var",
   "source": "famelack",
@@ -10602,7 +10473,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "rmKyLMApIyA",
+  "id": "Nf2l84pYsCw",
   "title": "Pousada Ecos Beach Porto de Galinhas",
   "source": "famelack",
   "country": "BR",
@@ -10675,13 +10546,6 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "zgBx31a9FY4",
-  "title": "Prvic Sepurine",
-  "source": "famelack",
-  "country": "HR",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
   "id": "Zz9hMrxl20I",
   "title": "Public Square Downtown Watertown",
   "source": "famelack",
@@ -10694,7 +10558,7 @@
   }
  },
  {
-  "id": "CFk2x7P-wV8",
+  "id": "5AiujPns6LA",
   "title": "Punat Bay Panorama",
   "source": "famelack",
   "country": "HR",
@@ -10757,13 +10621,6 @@
   "title": "Queen Isabella Memorial Causeway",
   "source": "famelack",
   "country": "US",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "S6dQoX1ZMJY",
-  "title": "Querétaro Skyline",
-  "source": "famelack",
-  "country": "MX",
   "reason": "no-gazetteer-match-in-country"
  },
  {
@@ -11144,13 +11001,6 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "VCKllT5jXDs",
-  "title": "Rendezvous Ski Trails",
-  "source": "famelack",
-  "country": "US",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
   "id": "EH6GNSEvmQE",
   "title": "Renesse Beach at Zuid Zuid West",
   "source": "famelack",
@@ -11241,7 +11091,7 @@
   }
  },
  {
-  "id": "uHO6kd7pl8U",
+  "id": "nFfgnwkO2Bs",
   "title": "Ribeira and Douro River",
   "source": "famelack",
   "country": "PT",
@@ -11389,7 +11239,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "RoBaxT5N6QQ",
+  "id": "Hjojcrq0LMo",
   "title": "Roštejn Stork Nest",
   "source": "famelack",
   "country": "CZ",
@@ -11417,7 +11267,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "rhQ1oz9OAJo",
+  "id": "gaRO5tDdbyQ",
   "title": "Route 134 Shonan",
   "source": "famelack",
   "country": "JP",
@@ -11468,13 +11318,6 @@
   "title": "Royal Sea Aquarium Resort Beachfront",
   "source": "famelack",
   "country": "CW",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "fyXQ7gxrquM",
-  "title": "Rozhledna Žaltman",
-  "source": "famelack",
-  "country": "CZ",
   "reason": "no-gazetteer-match-in-country"
  },
  {
@@ -11573,13 +11416,6 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "-xzg3wujOVM",
-  "title": "Sacré-Cœur Basilica",
-  "source": "famelack",
-  "country": "FR",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
   "id": "j5M5Mv1Pxqc",
   "title": "Sádek u Poličky Stork Nest",
   "source": "famelack",
@@ -11619,13 +11455,6 @@
   "title": "Saint Lawrence River Cruise Terminal",
   "source": "famelack",
   "country": "CA",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "PdAU_6XOSlI",
-  "title": "Sakurajima Volcano",
-  "source": "famelack",
-  "country": "JP",
   "reason": "no-gazetteer-match-in-country"
  },
  {
@@ -11714,7 +11543,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "YA8_X4gMVAg",
+  "id": "QjZZKVsb2rY",
   "title": "San Carlos Marina and Red Hills",
   "source": "famelack",
   "country": "MX",
@@ -11738,7 +11567,7 @@
   }
  },
  {
-  "id": "dJjXCwCDogM",
+  "id": "yv1xfWGXVdg",
   "title": "San Joaquín Town Square & Bell Tower",
   "source": "famelack",
   "country": "MX",
@@ -11852,6 +11681,18 @@
   "source": "famelack",
   "country": "FI",
   "reason": "no-gazetteer-match-in-country"
+ },
+ {
+  "id": "iwNCVHj3gkI",
+  "title": "Santa Maria Weather",
+  "source": "famelack",
+  "country": "BR",
+  "reason": "ambiguous-name:santa maria",
+  "best": {
+   "matched": "santa maria",
+   "place": "Santa Maria, Rio Grande do Sul, BR",
+   "confidence": 0
+  }
  },
  {
   "id": "X_fchztvqI0",
@@ -12209,7 +12050,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "FoIDmorWJmM",
+  "id": "12W6Q7OrWS8",
   "title": "Shantikunj Gayatri Tirth",
   "source": "famelack",
   "country": "IN",
@@ -12244,13 +12085,6 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "lmec_rcEIL4",
-  "title": "Sharp Park Beach Surf & Shoreline",
-  "source": "famelack",
-  "country": "US",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
   "id": "ICY7eH5rONo",
   "title": "Shephard's Beach Resort",
   "source": "famelack",
@@ -12258,7 +12092,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "0UntAhVfr28",
+  "id": "iqMYy_bkuhI",
   "title": "Sheridan Tower",
   "source": "famelack",
   "country": "US",
@@ -12270,14 +12104,14 @@
   }
  },
  {
-  "id": "rhFP1M3pbZc",
+  "id": "YIifKsYBagg",
   "title": "Shichirigahama Crossing Yukiai River",
   "source": "famelack",
   "country": "JP",
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "Gf_UdrcWujA",
+  "id": "eyEMLYPOJW4",
   "title": "Shichirigahama Studio Mount Fuji & Enoshima View",
   "source": "famelack",
   "country": "JP",
@@ -12388,13 +12222,6 @@
    "place": "Panama, Oklahoma, US",
    "confidence": 0.617
   }
- },
- {
-  "id": "vh2JdQx0PYU",
-  "title": "Shoushan Zoo Meerkat Exhibit",
-  "source": "famelack",
-  "country": "TW",
-  "reason": "no-gazetteer-match-in-country"
  },
  {
   "id": "ps-D-RJvPQ8",
@@ -12720,7 +12547,7 @@
   }
  },
  {
-  "id": "JWflsXXpHRQ",
+  "id": "26IuQ0tUzKQ",
   "title": "Snow King Mid Mountain Overlook",
   "source": "famelack",
   "country": "US",
@@ -12732,7 +12559,7 @@
   }
  },
  {
-  "id": "9ID7fhbc_s0",
+  "id": "qT6o6mtIjxg",
   "title": "Snow King Mountain Summit Gondola",
   "source": "famelack",
   "country": "US",
@@ -12762,13 +12589,6 @@
  {
   "id": "RBYyWnu8nhM",
   "title": "Snow Valley Base Area",
-  "source": "famelack",
-  "country": "US",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "1GyTQP4SNDk",
-  "title": "Snow Valley Peak",
   "source": "famelack",
   "country": "US",
   "reason": "no-gazetteer-match-in-country"
@@ -12818,6 +12638,13 @@
   "title": "Soggy Dollar Bar Beach View",
   "source": "famelack",
   "country": "VG",
+  "reason": "no-gazetteer-match-in-country"
+ },
+ {
+  "id": "Mqe-8X70ZNU",
+  "title": "Soi Buakhao Bar Strip",
+  "source": "famelack",
+  "country": "TH",
   "reason": "no-gazetteer-match-in-country"
  },
  {
@@ -12905,7 +12732,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "QWyL05dgoKA",
+  "id": "kftWkGLh1Bw",
   "title": "Somerset from Lake Cumberland Regional Hospital",
   "source": "famelack",
   "country": "US",
@@ -13039,7 +12866,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "zjwJ7sqOJ8Y",
+  "id": "kaoYYW6sAIw",
   "title": "Southeast Bird Feeder",
   "source": "famelack",
   "country": "US",
@@ -13079,8 +12906,15 @@
   }
  },
  {
-  "id": "JoXM8dkfGdY",
+  "id": "6l-zNVClXBY",
   "title": "SpaceX Starbase Multi Plex",
+  "source": "famelack",
+  "country": "US",
+  "reason": "no-gazetteer-match-in-country"
+ },
+ {
+  "id": "IeDnWM9ZW_E",
+  "title": "SpaceX Starbase Rover 3 Cam",
   "source": "famelack",
   "country": "US",
   "reason": "no-gazetteer-match-in-country"
@@ -13093,14 +12927,14 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "gZa9xUursO4",
+  "id": "UOlhuJryNl0",
   "title": "SpaceX Starship Factory Gigabay Construction",
   "source": "famelack",
   "country": "US",
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "rXQxvnua7Mk",
+  "id": "ZRlLZUE68mg",
   "title": "Spanish Town Street View",
   "source": "famelack",
   "country": "JM",
@@ -13185,7 +13019,7 @@
   }
  },
  {
-  "id": "gAzC3Hh_vV8",
+  "id": "BGRwXauo2rs",
   "title": "Squirrel and Wildlife Feeder",
   "source": "famelack",
   "country": "US",
@@ -13437,6 +13271,18 @@
   "best": {
    "matched": "stevenson",
    "place": "Stevenson, Alabama, US",
+   "confidence": 0
+  }
+ },
+ {
+  "id": "lcl57XDubJ0",
+  "title": "Stillwater Lift Bridge",
+  "source": "famelack",
+  "country": "US",
+  "reason": "ambiguous-name:stillwater",
+  "best": {
+   "matched": "stillwater",
+   "place": "Stillwater, Oklahoma, US",
    "confidence": 0
   }
  },
@@ -13822,7 +13668,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "CvXs0zqXg9M",
+  "id": "4GCKjl4jDhg",
   "title": "Tamsui Ferry Pier",
   "source": "famelack",
   "country": "TW",
@@ -13974,13 +13820,6 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "ryl9x2g1TF4",
-  "title": "The Deck at The Bird Roadhouse",
-  "source": "famelack",
-  "country": "US",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
   "id": "6YNbfQllAKk",
   "title": "The Edge Hotel Jimmy's Crows Nest Sunrise",
   "source": "famelack",
@@ -13997,20 +13836,6 @@
  {
   "id": "EZrWkx8PBrE",
   "title": "The Edge Hotel Jimmy's on the Edge Sunrise",
-  "source": "famelack",
-  "country": "US",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "8pvXU1aEQZ0",
-  "title": "The Edge Hotel Jimmy's on the Edge Sunset",
-  "source": "famelack",
-  "country": "US",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "V7sUbjD_e3I",
-  "title": "The Edge Hotel Pool Deck",
   "source": "famelack",
   "country": "US",
   "reason": "no-gazetteer-match-in-country"
@@ -14178,7 +14003,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "wIHOwvL38F0",
+  "id": "UhkSxePeoP4",
   "title": "Tobalaba Financial District",
   "source": "famelack",
   "country": "CL",
@@ -14399,18 +14224,6 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "rYOLAEd-uYw",
-  "title": "Trenton Bridge Lobster, Acadia",
-  "source": "famelack",
-  "country": "US",
-  "reason": "ambiguous-name:trenton",
-  "best": {
-   "matched": "trenton",
-   "place": "Trenton, New Jersey, US",
-   "confidence": 0
-  }
- },
- {
   "id": "Soh3i82ZG90",
   "title": "Trepalle Alpine Village Panorama",
   "source": "famelack",
@@ -14450,13 +14263,6 @@
   "title": "Tropical Reef Aquarium",
   "source": "famelack",
   "country": "US",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "FNykfeoCcJ4",
-  "title": "Trpejca, Lake Ohrid",
-  "source": "famelack",
-  "country": "MK",
   "reason": "no-gazetteer-match-in-country"
  },
  {
@@ -14513,13 +14319,6 @@
   "title": "Twin Pan Wildlife Waterhole Hide Cam",
   "source": "famelack",
   "country": "BW",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "u5gwp8S_jfk",
-  "title": "Two Friends Patio",
-  "source": "famelack",
-  "country": "US",
   "reason": "no-gazetteer-match-in-country"
  },
  {
@@ -14611,13 +14410,6 @@
   "title": "Underwater Fauna at El Oso Lagoon",
   "source": "famelack",
   "country": "ES",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "xZLTj_EmoZE",
-  "title": "Underwater Fish",
-  "source": "famelack",
-  "country": "MV",
   "reason": "no-gazetteer-match-in-country"
  },
  {
@@ -14720,7 +14512,7 @@
   }
  },
  {
-  "id": "9VPbz9qqaLw",
+  "id": "z-TG4j6d2lY",
   "title": "Urdaibai Bird Center Wetlands",
   "source": "famelack",
   "country": "ES",
@@ -14790,13 +14582,6 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "NCzKkn0wD30",
-  "title": "UW Lake Washington View",
-  "source": "famelack",
-  "country": "US",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
   "id": "xbx61YpBlgc",
   "title": "UW Red Square",
   "source": "famelack",
@@ -14811,7 +14596,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "Zsfw8FosqOg",
+  "id": "tUGqFI8Wwds",
   "title": "Val d'Isère",
   "source": "famelack",
   "country": "FR",
@@ -14837,6 +14622,18 @@
   "source": "famelack",
   "country": "IT",
   "reason": "no-gazetteer-match-in-country"
+ },
+ {
+  "id": "R3QLmKtt6yI",
+  "title": "Valdez South Boat Harbor & Marina",
+  "source": "famelack",
+  "country": "US",
+  "reason": "below-threshold",
+  "best": {
+   "matched": "valdez",
+   "place": "Valdez, Alaska, US",
+   "confidence": 0.649
+  }
  },
  {
   "id": "gFhxKE56f8Q",
@@ -15005,7 +14802,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "jp86YqDLDMg",
+  "id": "5x7EWRHi_hg",
   "title": "Viracopos International Airport",
   "source": "famelack",
   "country": "BR",
@@ -15019,7 +14816,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "9ITju3NjSoQ",
+  "id": "RWfu5vC4Fuw",
   "title": "Volcán de Fuego",
   "source": "famelack",
   "country": "GT",
@@ -15154,7 +14951,7 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "vnf-p_37PzE",
+  "id": "VecPgG6raNY",
   "title": "Warren Peak",
   "source": "famelack",
   "country": "US",
@@ -15186,6 +14983,13 @@
   "title": "Wasserkuppe Rhön Panorama West",
   "source": "famelack",
   "country": "DE",
+  "reason": "no-gazetteer-match-in-country"
+ },
+ {
+  "id": "ax1blad6uBA",
+  "title": "Watanabe-dori Av",
+  "source": "famelack",
+  "country": "JP",
   "reason": "no-gazetteer-match-in-country"
  },
  {
@@ -15594,6 +15398,18 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
+  "id": "BYVsWmyHN6Y",
+  "title": "Wissant Beach",
+  "source": "famelack",
+  "country": "FR",
+  "reason": "below-threshold",
+  "best": {
+   "matched": "wissant",
+   "place": "Wissant, Hauts-de-France, FR",
+   "confidence": 0.644
+  }
+ },
+ {
   "id": "qbAMePGp0ks",
   "title": "WKDZ Studio",
   "source": "famelack",
@@ -15711,13 +15527,6 @@
   "title": "Wyndham Harbour",
   "source": "famelack",
   "country": "AU",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "41Q_rzys7lA",
-  "title": "Xcaret Beach",
-  "source": "famelack",
-  "country": "MX",
   "reason": "no-gazetteer-match-in-country"
  },
  {
@@ -15950,13 +15759,6 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "hNexlUkTTuc",
-  "title": "Zoos Victoria Giraffe Exhibit",
-  "source": "famelack",
-  "country": "AU",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
   "id": "3CAU9Ex_GKk",
   "title": "Zoos Victoria Penguin Exhibit",
   "source": "famelack",
@@ -16073,6 +15875,18 @@
   "source": "camlisted",
   "country": "US",
   "reason": "no-gazetteer-match-in-country"
+ },
+ {
+  "id": "mxfelXmWtCA",
+  "title": "Live Webcam Playa de Muro 🏖️ Resort Playa Esperanza ☀️ Muro ☀️ Mallorca ☀️ Baleares 🌎 🅻🅸🆅🅴",
+  "source": "camlisted",
+  "country": "ES",
+  "reason": "ambiguous-name:muro",
+  "best": {
+   "matched": "muro",
+   "place": "Muro del Alcoy, Valencia, ES",
+   "confidence": 0
+  }
  },
  {
   "id": "xbtcl8WuEZ4",
@@ -16296,13 +16110,6 @@
   "reason": "misplaced"
  },
  {
-  "id": "OS94xU5WhrQ",
-  "title": "🔴24/7 LIVE CAT TV NO ADS😺 Cheerful Birds and Cutest Squirrels bring Nature Fun for Everyone",
-  "source": "camlisted",
-  "country": "FI",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
   "id": "pGY4pVVF10E",
   "title": "Osprey Webcam Cape Henlopen State Park, Lewes, Delaware",
   "source": "camlisted",
@@ -16331,13 +16138,6 @@
   "title": "白樺公園ライブカメラ",
   "source": "camlisted",
   "country": "JP",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "tm3fMnPT6d8",
-  "title": "🔴 24/7 LIVE CAT TV NO ADS😺 Beautiful Birds, Red Squirrels and Peaceful Nature",
-  "source": "camlisted",
-  "country": "FI",
   "reason": "no-gazetteer-match-in-country"
  },
  {
@@ -16407,8 +16207,32 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
+  "id": "dpIOd64Vxrg",
+  "title": "Beach Exit",
+  "source": "camlisted",
+  "country": "US",
+  "reason": "below-threshold",
+  "best": {
+   "matched": "bonita",
+   "place": "Bonita, California, US",
+   "confidence": 0.611
+  }
+ },
+ {
   "id": "SEu4nFXa_e4",
   "title": "Beach Camera",
+  "source": "camlisted",
+  "country": "US",
+  "reason": "below-threshold",
+  "best": {
+   "matched": "bonita",
+   "place": "Bonita, California, US",
+   "confidence": 0.611
+  }
+ },
+ {
+  "id": "yYZhrvQlw0Q",
+  "title": "Beach Entrance",
   "source": "camlisted",
   "country": "US",
   "reason": "below-threshold",
@@ -16458,6 +16282,13 @@
   "title": "Lopstick - First Connecticut Lake LIVE",
   "source": "camlisted",
   "country": "US",
+  "reason": "no-gazetteer-match-in-country"
+ },
+ {
+  "id": "D38HQbFbMzs",
+  "title": "Port Isaac Webcam",
+  "source": "camlisted",
+  "country": "GB",
   "reason": "no-gazetteer-match-in-country"
  },
  {
@@ -16665,27 +16496,8 @@
   "reason": "no-gazetteer-match-in-country"
  },
  {
-  "id": "TSvnN0xUJW4",
-  "title": "🔴 IGREJA SÃO PEDRO - GRAMADO/RS - AO VIVO - CÂMERAS DA SERRA",
-  "source": "camlisted",
-  "country": "BR",
-  "reason": "ambiguous:serra|gramado",
-  "best": {
-   "matched": "serra",
-   "place": "Serra, Espírito Santo, BR",
-   "confidence": 0.765
-  }
- },
- {
   "id": "FlopNQxA6sk",
   "title": "Auburn University Regional Airport Air Traffic Control Tower",
-  "source": "camlisted",
-  "country": "US",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "0I6vTpwmvDk",
-  "title": "Transformation Gardens Phase I (Childrens Garden) Construction",
   "source": "camlisted",
   "country": "US",
   "reason": "no-gazetteer-match-in-country"
@@ -16888,13 +16700,6 @@
   "title": "Ladozhsky Avenir - онлайн трансляция, ход строительства",
   "source": "camlisted",
   "country": "RU",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "ITR6OmVukhc",
-  "title": "ATL Axis Experience Center Live Stream",
-  "source": "camlisted",
-  "country": "US",
   "reason": "no-gazetteer-match-in-country"
  },
  {
@@ -17171,6 +16976,13 @@
   "reason": "misplaced"
  },
  {
+  "id": "vVyBOU9Huvo",
+  "title": "Resorts Casino Hotel Beach Camera",
+  "source": "camlisted",
+  "country": "US",
+  "reason": "no-gazetteer-match-in-country"
+ },
+ {
   "id": "IQms8zArI7w",
   "title": "【ライブカメラ】新潟市、長岡市、上越市、佐渡市、新潟駅前　県内5地点ループ　Niigata, Japan",
   "source": "camlisted",
@@ -17278,6 +17090,13 @@
   "title": "石田川４．３ｋ大正橋下流｜河川課｜群馬県",
   "source": "camlisted",
   "country": "JP",
+  "reason": "no-gazetteer-match-in-country"
+ },
+ {
+  "id": "iws3rh5vLAQ",
+  "title": "🔴 Live Now: 24/7 Kilauea Volcano Livestream in Hawaii (Cam A)",
+  "source": "camlisted",
+  "country": "US",
   "reason": "no-gazetteer-match-in-country"
  },
  {
@@ -17409,13 +17228,6 @@
   "title": "Maldives 🇲🇻 4K Drone Footage | Overwater Villas, Turquoise Lagoon & Tropical Paradise",
   "source": "camlisted",
   "country": "MV",
-  "reason": "no-gazetteer-match-in-country"
- },
- {
-  "id": "l_gi1MxSiq0",
-  "title": "Bora Bora 🇵🇫 4K Drone Footage | Overwater Villas, Turquoise Lagoon & Deep House 🎶",
-  "source": "camlisted",
-  "country": "PF",
   "reason": "no-gazetteer-match-in-country"
  },
  {
@@ -17565,6 +17377,13 @@
   "title": "Relaxing Summer Morning at the Beach Balcony 🌊 Positive Bossa Nova Jazz & Crashing Waves for Uplift",
   "source": "camlisted",
   "country": "MX",
+  "reason": "no-gazetteer-match-in-country"
+ },
+ {
+  "id": "StsPFQng1Bk",
+  "title": "🌊 Pointe du Raz – Live 24h/24 en direct du bout du monde breton",
+  "source": "camlisted",
+  "country": "FR",
   "reason": "no-gazetteer-match-in-country"
  }
 ]
