@@ -14,7 +14,7 @@ const TOGGLES: { key: Exclude<keyof Sky, 'sense' | 'quality' | 'lighting' | 'nig
 ];
 
 /** The cloud button: every imagery overlay, and one "sense" at a time. */
-export default function SkyMenu({ sky, onChange }: { sky: Sky; onChange(next: Sky): void }) {
+export default function SkyMenu({ sky, onChange, onVisitCity }: { sky: Sky; onChange(next: Sky): void; onVisitCity(city: 'helsinki' | 'tokyo'): void }) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
 
@@ -74,6 +74,16 @@ export default function SkyMenu({ sky, onChange }: { sky: Sky; onChange(next: Sk
               ['automatic', 'Automatic', 'Select building detail and resolution for this device'],
             ] as const).map(([id, label, note]) => <Option key={id} on={(sky.quality ?? 'automatic') === id} label={label} note={note} role="radio" onClick={() => onChange({ ...sky, quality: id })} />)}
           </ul>
+          {sky.quality === 'photorealistic' && (
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              {(['helsinki', 'tokyo'] as const).map((city) => (
+                <button key={city} type="button" onClick={() => { if (!sky.terrain) onChange({ ...sky, terrain: true }); onVisitCity(city); setOpen(false); }}
+                  className="min-h-9 rounded-[2px] border border-accent-muted bg-accent-glow px-2 text-xs text-accent hover:bg-accent/20">
+                  View {city === 'helsinki' ? 'Helsinki' : 'Tokyo'}
+                </button>
+              ))}
+            </div>
+          )}
           <p className="mt-2 text-[11px] leading-4 text-secondary">Photo detail loads at street zoom in Helsinki and parts of Tokyo. Elsewhere, buildings use mapped or estimated heights. Right-drag to tilt.</p>
           <Heading className="mt-3">Senses</Heading>
           <ul className="flex flex-col" role="radiogroup" aria-label="Senses">

@@ -491,6 +491,7 @@ export default function AtlasEye({ starfield }: { starfield: ReactNode }) {
         onToggleSnapshots={() => setSnapshots((v) => !v)}
         sky={sky}
         onSky={setSky}
+        onVisitPhotoCity={(city) => globe.current?.flyToCity(city)}
         tools={tools}
         onTool={onTool}
         onPick={(s) => select(s, 'travel')}

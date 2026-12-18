@@ -31,6 +31,7 @@ export interface GlobeHandle {
   /** `travel` arcs out and back in across the planet (random, search); `near` is a short glide. */
   flyToStream(stream: Stream, mode: 'near' | 'travel'): void;
   flyTo(lon: number, lat: number, mode: 'near' | 'travel'): void;
+  flyToCity(city: 'helsinki' | 'tokyo'): void;
   stopRotation(): void;
   getCamera(): Camera | null;
   getBounds(): [number, number, number, number] | null;
@@ -1283,6 +1284,15 @@ export default function GlobeView(props: Props) {
       const map = mapRef.current;
       if (map) fly(map, lon, lat, mode);
       else pendingFly.current = [lon, lat, mode];
+    },
+    flyToCity(city) {
+      const map = mapRef.current;
+      if (!map) return;
+      rotating.current = false;
+      const target = city === 'helsinki' ? [24.942, 60.17] : [139.77, 35.69];
+      const camera = { center: target as [number, number], zoom: 15.2, pitch: 55, bearing: 0 };
+      if (flyOpts.current.reducedMotion) map.jumpTo(camera);
+      else map.flyTo({ ...camera, duration: 2000, curve: 1.6, essential: true });
     },
   }), []);
 
