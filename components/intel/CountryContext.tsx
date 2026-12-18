@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { ECONOMIC_INDICATORS, type CountryProfile, type IntelCountry, type IndicatorId } from '@/lib/country-intel';
 import { useFeed, useSources } from '@/lib/sources';
+import { ucdpCountry } from '@/lib/ucdp';
 
 export default function CountryContext({ initialCode = '', onDossier }: { initialCode?: string; onDossier?(country: IntelCountry): void }) {
   const [code, setCode] = useState(initialCode), [expanded, setExpanded] = useState(!!initialCode);
@@ -11,6 +12,7 @@ export default function CountryContext({ initialCode = '', onDossier }: { initia
   const error = sources.find(s => s.id === `World Bank ${code}`)?.error;
   const directoryError = sources.find(s => s.id === 'World Bank countries')?.error;
   const country = profile?.country;
+  const research = country ? ucdpCountry(country.name) : null;
   return <details open={expanded} onToggle={e => setExpanded(e.currentTarget.open)} className="mt-3 border-t border-strong pt-3">
     <summary className="min-h-8 cursor-pointer font-mono text-[11px] uppercase tracking-wide text-accent">Country context · World Bank</summary>
     <label className="block text-xs text-secondary">Country or territory
@@ -31,6 +33,12 @@ export default function CountryContext({ initialCode = '', onDossier }: { initia
       })}</dl>
       <p className="mt-3 text-[11px] leading-4">Annual statistics, not live financial data. Each year belongs to its indicator. Unemployment is a modeled ILO estimate.</p>
       <p className="mt-2 text-[11px]">Dataset updated: {profile.datasetUpdated ?? 'not supplied'} · Retrieved: {new Date(profile.retrievedAt).toLocaleDateString()}</p>
+      {research && <div className="mt-3 border-t border-subtle pt-2 text-[11px] leading-5">
+        <p className="text-primary">UCDP organized violence · 2025 research data</p>
+        <p>Recorded categories: {[research.stateBased && 'state-based', research.nonState && 'non-state', research.oneSided && 'one-sided violence'].filter(Boolean).join(', ') || 'none in this dataset'}.</p>
+        <p>Historical country-year aggregation; it does not describe current conditions.</p>
+        <a href="https://ucdp.uu.se/downloads/" target="_blank" rel="noopener noreferrer" className="text-accent underline">UCDP dataset 26.1 · CC BY 4.0 ↗</a>
+      </div>}
       {(error || Date.now() - profile.retrievedAt > 2 * 86400_000) && <p role="status" className="mt-2 text-[11px]">Cached data; refresh is delayed.</p>}
       {onDossier && country.lat !== null && country.lon !== null && <button type="button" onClick={() => onDossier(country)} className="mt-2 min-h-10 text-accent">Open capital and country Dossier</button>}
     </div>}

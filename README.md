@@ -379,7 +379,15 @@ update times and regional-centroid precision remain explicit. EONET references t
 merge into one item with both source links; proximity alone never merges events. GDACS failure leaves Earth
 feeds available. Attribution: GDACS, European Commission Joint Research Centre and United Nations.
 
+Country context also uses the UCDP Organized Violence Country-Year Dataset 26.1 (2025 records),
+licensed CC BY 4.0. A compact 196-country snapshot is bundled for historical context, with
+state-based, non-state and one-sided categories only; it is never presented as current conflict data.
+UCDP names are matched exactly or by explicit alias to World Bank country names; unmatched countries
+show no research context. Source: https://ucdp.uu.se/downloads/ . Cite Davies, Pettersson and Öberg,
+*Organized violence 1989–2025, and violent political protests*, Journal of Peace Research (2026),
+and Sundberg and Melander, *Introducing the UCDP Georeferenced Event Dataset* (2013).
+
 Still pending from the full master brief: Google/Cesium 3D Tiles compatibility and authorized access,
 photorealistic coverage/fallback testing, adaptive FPS feedback, GDELT geographic
-context, country news/conflict aggregation, UCDP, optional ACLED/NTSB/Radar enrichment, and regional
+context, country news/conflict aggregation, optional ACLED/NTSB/Radar enrichment, and regional
 filters. These integrations are not represented as working or replaced with simulated data.

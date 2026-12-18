@@ -4,6 +4,7 @@ import { parseGdelt } from '../lib/intel-news';
 import { parseCountries, parseCountryIndicators } from '../lib/worldbank-parsers';
 import { readScene, sceneQuery } from '../lib/explore';
 import { parseGdacs } from '../lib/gdacs';
+import { ucdpCountry } from '../lib/ucdp';
 
 const now = Date.UTC(2026, 10, 25, 12);
 const item = { title: 'Published report', url: 'https://example.org/story?utm_source=test', seendate: '20261125T110000Z', sourcecountry: 'United States' };
@@ -56,3 +57,6 @@ assert.equal(merged[0].sourceSeverity, 'Orange');
 assert.equal(merged[0].updatedAt, alerts[0].updatedAt, 'merged alerts retain the official update time');
 assert.equal(deduplicateIntel([planet[0], ...alerts]).length, 2, 'unrelated events never merge on proximity');
 console.log('GDACS selftest passed: coordinate validation, UTC dates, official severity and shared-identifier deduplication');
+assert.equal(ucdpCountry('United States')?.name, 'United States of America');
+assert.equal(ucdpCountry('Congo, Dem. Rep.')?.name, 'DR Congo (Zaire)');
+assert.equal(ucdpCountry('Unknown place'), null);
