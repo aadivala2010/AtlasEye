@@ -387,7 +387,13 @@ show no research context. Source: https://ucdp.uu.se/downloads/ . Cite Davies, P
 *Organized violence 1989–2025, and violent political protests*, Journal of Peace Research (2026),
 and Sundberg and Melander, *Introducing the UCDP Georeferenced Event Dataset* (2013).
 
+INTEL geography filters now support a selected country or World Bank region in addition to
+worldwide and viewport. Country and region filters include only reports with source-supplied
+ISO3 country codes (currently GDACS); unlocated news and other Earth reports stay in the
+worldwide feed. Selected filters are preserved in shared links.
+
 Still pending from the full master brief: Google/Cesium 3D Tiles compatibility and authorized access,
 photorealistic coverage/fallback testing, adaptive FPS feedback, GDELT geographic
-context, country news/conflict aggregation, optional ACLED/NTSB/Radar enrichment, and regional
-filters. These integrations are not represented as working or replaced with simulated data.
+context, country news/conflict aggregation, broader source-backed geographic coverage, and
+optional ACLED/NTSB/Radar enrichment. These integrations are not represented as working or
+replaced with simulated data.

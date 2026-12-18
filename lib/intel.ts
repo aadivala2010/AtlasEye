@@ -1,4 +1,5 @@
 import type { Planet } from './events';
+import type { IntelCountry } from './country-intel';
 
 export const INTEL_CATEGORIES = {
   conflicts: { label: 'Conflicts', color: '#D18484', query: '(war OR ceasefire OR diplomacy OR sanctions)' },
@@ -26,19 +27,29 @@ export interface IntelEvent {
   relatedSources?: { name: string; url: string }[];
 }
 export interface IntelFeed { events: IntelEvent[]; updatedAt: number | null; status: 'ok' | 'stale' | 'unavailable' }
-export interface IntelSettings { categories: IntelCategory[]; hours: number; selected: string; query: string; scope: 'world' | 'viewport' }
-export const INTEL_DEFAULT: IntelSettings = { categories: ['news', 'disasters'], hours: 24, selected: '', query: '', scope: 'world' };
+export interface IntelSettings { categories: IntelCategory[]; hours: number; selected: string; query: string; scope: 'world' | 'viewport' | 'country' | 'region'; countryCode: string; region: string }
+export const INTEL_DEFAULT: IntelSettings = { categories: ['news', 'disasters'], hours: 24, selected: '', query: '', scope: 'world', countryCode: '', region: '' };
 export function readIntel(query: string): IntelSettings {
   const p = new URLSearchParams(query);
   return { categories: p.has('intel') ? INTEL_IDS.filter(id => p.get('intel')!.split(',').includes(id)) : INTEL_DEFAULT.categories,
     hours: [1, 6, 24, 72, 168].includes(Number(p.get('intelHours'))) ? Number(p.get('intelHours')) : 24,
-    selected: (p.get('intelEvent') ?? '').slice(0, 300), query: (p.get('intelQuery') ?? '').slice(0, 120), scope: p.get('intelScope') === 'viewport' ? 'viewport' : 'world' };
+    selected: (p.get('intelEvent') ?? '').slice(0, 300), query: (p.get('intelQuery') ?? '').slice(0, 120),
+    scope: ['viewport', 'country', 'region'].includes(p.get('intelScope') ?? '') ? p.get('intelScope') as IntelSettings['scope'] : 'world',
+    countryCode: /^[A-Z]{3}$/.test(p.get('intelCountry') ?? '') ? p.get('intelCountry')! : '',
+    region: (p.get('intelRegion') ?? '').slice(0, 80) };
 }
 export function writeIntel(p: URLSearchParams, settings: IntelSettings) {
   p.set('intel', settings.categories.join(',')); p.set('intelHours', String(settings.hours));
   if (settings.selected) p.set('intelEvent', settings.selected);
   if (settings.query) p.set('intelQuery', settings.query);
   if (settings.scope !== 'world') p.set('intelScope', settings.scope);
+  if (settings.countryCode) p.set('intelCountry', settings.countryCode);
+  if (settings.region) p.set('intelRegion', settings.region);
+}
+export function matchesIntelGeography(event: IntelEvent, settings: IntelSettings, countries: IntelCountry[] | null): boolean {
+  if (settings.scope === 'country') return !!settings.countryCode && !!event.countryCodes?.includes(settings.countryCode);
+  if (settings.scope === 'region') return !!settings.region && !!event.countryCodes?.some(code => countries?.some(c => c.code === code && c.region === settings.region));
+  return true;
 }
 export function safeSourceUrl(value: unknown): string | null {
   if (typeof value !== 'string' || value.length > 3000) return null;

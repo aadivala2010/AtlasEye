@@ -2,9 +2,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { INTEL_CATEGORIES, INTEL_IDS, type IntelCategory, type IntelEvent, type IntelFeed, type IntelSettings } from '@/lib/intel';
 import CountryContext from './CountryContext';
+import type { IntelCountry } from '@/lib/country-intel';
 
 interface Props {
-  settings: IntelSettings; events: IntelEvent[]; feeds: Partial<Record<IntelCategory, IntelFeed>>;
+  settings: IntelSettings; events: IntelEvent[]; feeds: Partial<Record<IntelCategory, IntelFeed>>; countries: IntelCountry[] | null;
   earthReady: boolean; onChange(value: IntelSettings): void; onPick(event: IntelEvent): void;
   onDossier(lat: number, lon: number, countryCode?: string): void; onClose(): void;
 }
@@ -40,12 +41,25 @@ export default function IntelPanel(p: Props) {
       <label>Time window<select value={p.settings.hours} onChange={e => p.onChange({ ...p.settings, hours: Number(e.target.value) })} className="mt-1 min-h-9 w-full rounded border border-strong bg-raised px-1 text-primary">
         {[1, 6, 24, 72, 168].map(h => <option key={h} value={h}>Last {h < 48 ? `${h} hours` : `${h / 24} days`}</option>)}
       </select></label>
-      <label>Geography<select value={p.settings.scope} onChange={e => p.onChange({ ...p.settings, scope: e.target.value as IntelSettings['scope'] })} className="mt-1 min-h-9 w-full rounded border border-strong bg-raised px-1 text-primary"><option value="world">Worldwide</option><option value="viewport">Current viewport</option></select></label>
+      <label>Geography<select value={p.settings.scope} onChange={e => p.onChange({ ...p.settings, scope: e.target.value as IntelSettings['scope'] })} className="mt-1 min-h-9 w-full rounded border border-strong bg-raised px-1 text-primary"><option value="world">Worldwide</option><option value="viewport">Current viewport</option><option value="country">Selected country</option><option value="region">Selected region</option></select></label>
     </div>
+    {p.settings.scope === 'country' && <label className="mt-2 block text-xs text-secondary">Country
+      <select value={p.settings.countryCode} onChange={e => p.onChange({ ...p.settings, countryCode: e.target.value })} className="mt-1 min-h-9 w-full rounded border border-strong bg-raised px-1 text-primary">
+        <option value="">{p.countries ? 'Select a country' : 'Loading countries…'}</option>
+        {p.countries?.map(c => <option key={c.code} value={c.code}>{c.name}</option>)}
+      </select>
+    </label>}
+    {p.settings.scope === 'region' && <label className="mt-2 block text-xs text-secondary">Region
+      <select value={p.settings.region} onChange={e => p.onChange({ ...p.settings, region: e.target.value })} className="mt-1 min-h-9 w-full rounded border border-strong bg-raised px-1 text-primary">
+        <option value="">{p.countries ? 'Select a region' : 'Loading regions…'}</option>
+        {[...new Set(p.countries?.map(c => c.region).filter(Boolean) ?? [])].sort().map(region => <option key={region} value={region}>{region}</option>)}
+      </select>
+    </label>}
     <label className="mt-3 block text-xs text-secondary">Filter headlines and locations<input value={p.settings.query} maxLength={120} onChange={e => p.onChange({ ...p.settings, query: e.target.value })} placeholder="Headline, place or incident ID" className="mt-1 min-h-9 w-full rounded border border-strong bg-raised px-2 text-primary" /></label>
     <CountryContext onDossier={country => p.onDossier(country.lat!, country.lon!, country.code)} />
     <p className="mt-2 text-[11px] leading-4 text-secondary">News location unverified? It stays in the feed without a map pin. News times indicate when GDELT indexed a report. Upcoming launches remain visible.</p>
     {p.settings.scope === 'viewport' && <p className="mt-2 text-[11px] text-secondary">Viewport excludes reports without verified geography.</p>}
+    {(p.settings.scope === 'country' || p.settings.scope === 'region') && <p className="mt-2 text-[11px] text-secondary">Only reports with source-supplied country codes appear in this filter. Other reports remain available worldwide.</p>}
     <div role="status" className="mt-2 text-[11px] leading-4 text-secondary">
       {p.settings.categories.filter(id => id !== 'disasters').map(id => <p key={id}>{INTEL_CATEGORIES[id].label}: {p.feeds[id]?.status ?? 'queued / loading'}{p.feeds[id]?.updatedAt ? ` · fetched ${date(p.feeds[id]!.updatedAt!)}` : ''}</p>)}
       {p.settings.categories.includes('disasters') && <p>Disasters: {p.earthReady ? 'shared USGS / EONET feeds' : 'waiting for Earth feeds'}</p>}

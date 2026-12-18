@@ -27,8 +27,9 @@ import { sourceFetch, useFeed } from '@/lib/sources';
 import { useRadar, useWarnings } from '@/lib/weather';
 import type { SearchResult } from './chrome/Search';
 import IntelPanel from './intel/IntelPanel';
-import { deduplicateIntel, INTEL_DEFAULT, planetIntel, readIntel, writeIntel, type IntelEvent, type IntelSettings } from '@/lib/intel';
+import { deduplicateIntel, INTEL_DEFAULT, matchesIntelGeography, planetIntel, readIntel, writeIntel, type IntelEvent, type IntelSettings } from '@/lib/intel';
 import { useIntel } from '@/lib/use-intel';
+import type { IntelCountry } from '@/lib/country-intel';
 
 /** What the side panel shows when it isn't a stream (streams keep their own id for the URL). */
 type Focus =
@@ -93,6 +94,7 @@ export default function AtlasEye({ starfield }: { starfield: ReactNode }) {
   const [intel, setIntel] = useState<IntelSettings>(INTEL_DEFAULT);
   const [bounds, setBounds] = useState<[number, number, number, number] | null>(null);
   const intelFeeds = useIntel(intelEnabled, intel.categories);
+  const intelCountries = useFeed<IntelCountry[]>('World Bank geographic directory', intelEnabled && (intel.scope === 'country' || intel.scope === 'region') ? '/api/intel/countries' : null, 86400_000, value => value);
   const [notify, setNotify] = useState(false);
   const [follow, setFollow] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -234,10 +236,11 @@ export default function AtlasEye({ starfield }: { starfield: ReactNode }) {
     const since = Date.now() - intel.hours * 3600_000, query = intel.query.toLocaleLowerCase();
     return intelEvents.filter(e => intel.categories.includes(e.category) && (e.updatedAt ?? e.observedAt) >= since
       && (!query || `${e.title} ${e.location} ${e.id}`.toLocaleLowerCase().includes(query))
+      && matchesIntelGeography(e, intel, intelCountries)
       && (intel.scope !== 'viewport' || (bounds && e.lon !== null && e.lat !== null && e.lat >= bounds[1] && e.lat <= bounds[3]
         && (!camera.current || distanceKm(camera.current.lat, camera.current.lon, e.lat, e.lon) < 10000)
         && (bounds[2] - bounds[0] >= 360 || [e.lon, e.lon - 360, e.lon + 360].some(lon => lon >= bounds[0] && lon <= bounds[2])))));
-  }, [intelEvents, intel, bounds]);
+  }, [intelEvents, intel, bounds, intelCountries]);
   const intelMarkers = useMemo(() => intelEnabled ? visibleIntel.filter(e => !layers.events || !e.earthId) : [], [intelEnabled, visibleIntel, layers.events]);
   const pickIntel = (event: IntelEvent) => {
     setIntelOpen(true); setIntelEnabled(true); setIntel(old => ({ ...old, selected: event.id }));
@@ -541,7 +544,7 @@ export default function AtlasEye({ starfield }: { starfield: ReactNode }) {
           )}
           {layers.flights && <FlightNotice error={flightError} partial={flightPartial} count={flights?.length ?? null} />}
           {error && <CatalogError message={error} onRetry={() => setAttempt((a) => a + 1)} />}
-          {intelOpen && <IntelPanel settings={intel} events={visibleIntel} feeds={intelFeeds} earthReady={!!planet.quakes && !!planet.events}
+          {intelOpen && <IntelPanel settings={intel} events={visibleIntel} feeds={intelFeeds} countries={intelCountries} earthReady={!!planet.quakes && !!planet.events}
             onChange={setIntel} onPick={pickIntel} onClose={() => setIntelOpen(false)} onDossier={(lat, lon, code) => { setIntelOpen(false); openDossier(lat, lon, code); globe.current?.flyTo(lon, lat, 'travel'); }} />}
         </section>
 
