@@ -391,6 +391,9 @@ INTEL geography filters now support a selected country or World Bank region in a
 worldwide and viewport. Country and region filters include only reports with source-supplied
 ISO3 country codes (currently GDACS); unlocated news and other Earth reports stay in the
 worldwide feed. Selected filters are preserved in shared links.
+Pulse includes recent official GDACS Orange/Red regional alerts when opened. Reports already
+represented by a shared EARTH event are suppressed there. Opening an alert shows its provenance
+in INTEL; browser notifications continue to use the existing EARTH/Pulse criteria.
 
 Still pending from the full master brief: Google/Cesium 3D Tiles compatibility and authorized access,
 photorealistic coverage/fallback testing, adaptive FPS feedback, GDELT geographic

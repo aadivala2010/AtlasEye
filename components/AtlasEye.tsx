@@ -27,7 +27,7 @@ import { sourceFetch, useFeed } from '@/lib/sources';
 import { useRadar, useWarnings } from '@/lib/weather';
 import type { SearchResult } from './chrome/Search';
 import IntelPanel from './intel/IntelPanel';
-import { deduplicateIntel, INTEL_DEFAULT, matchesIntelGeography, planetIntel, readIntel, writeIntel, type IntelEvent, type IntelSettings } from '@/lib/intel';
+import { deduplicateIntel, INTEL_DEFAULT, matchesIntelGeography, planetIntel, pulseIntel, readIntel, writeIntel, type IntelEvent, type IntelSettings } from '@/lib/intel';
 import { useIntel } from '@/lib/use-intel';
 import type { IntelCountry } from '@/lib/country-intel';
 
@@ -93,7 +93,7 @@ export default function AtlasEye({ starfield }: { starfield: ReactNode }) {
   const [intelEnabled, setIntelEnabled] = useState(false);
   const [intel, setIntel] = useState<IntelSettings>(INTEL_DEFAULT);
   const [bounds, setBounds] = useState<[number, number, number, number] | null>(null);
-  const intelFeeds = useIntel(intelEnabled, intel.categories);
+  const intelFeeds = useIntel(intelEnabled || other?.kind === 'pulse', intelEnabled ? (other?.kind === 'pulse' ? [...new Set([...intel.categories, 'disasters' as const])] : intel.categories) : ['disasters']);
   const intelCountries = useFeed<IntelCountry[]>('World Bank geographic directory', intelEnabled && (intel.scope === 'country' || intel.scope === 'region') ? '/api/intel/countries' : null, 86400_000, value => value);
   const [notify, setNotify] = useState(false);
   const [follow, setFollow] = useState(false);
@@ -231,7 +231,8 @@ export default function AtlasEye({ starfield }: { starfield: ReactNode }) {
   const planet = usePlanet(layers.events || intelEnabled || pulseOpen || earthOpen || notify || searching || other?.kind === 'tools', null);
   const intelEvents = useMemo(() => deduplicateIntel([
     ...planetIntel(planet, Date.now()), ...intel.categories.flatMap(id => intelFeeds[id]?.events ?? []),
-  ]), [planet, intel.categories, intelFeeds]);
+    ...(pulseOpen && !intel.categories.includes('disasters') ? intelFeeds.disasters?.events ?? [] : []),
+  ]), [planet, intel.categories, intelFeeds, pulseOpen]);
   const visibleIntel = useMemo(() => {
     const since = Date.now() - intel.hours * 3600_000, query = intel.query.toLocaleLowerCase();
     return intelEvents.filter(e => intel.categories.includes(e.category) && (e.updatedAt ?? e.observedAt) >= since
@@ -248,8 +249,10 @@ export default function AtlasEye({ starfield }: { starfield: ReactNode }) {
     if (event.lat !== null && event.lon !== null) globe.current?.flyTo(event.lon, event.lat, 'travel');
   };
   const earth = useMemo(() => earthItems(planet), [planet.quakes, planet.events]);
-  const pulse = useMemo(() => pulseItems(planet, Date.now()), [planet]);
-  const allEvents = useMemo(() => [...new Map([...earth, ...pulse].map((e) => [e.id, e])).values()], [earth, pulse]);
+  const basePulse = useMemo(() => pulseItems(planet, Date.now()), [planet]);
+  const pulse = useMemo(() => [...new Map([...basePulse, ...pulseIntel(intelEvents, Date.now())].map(item => [item.id, item])).values()]
+    .sort((a, b) => b.level - a.level || b.at - a.at), [basePulse, intelEvents]);
+  const allEvents = useMemo(() => [...new Map([...earth, ...basePulse].map((e) => [e.id, e])).values()], [earth, basePulse]);
   const alertMatches = useCallback((item: PulseItem) => matchesAlert(item, filter, places), [filter, places]);
   useNotify(allEvents, notify, alertMatches, planet);
 
@@ -337,11 +340,13 @@ export default function AtlasEye({ starfield }: { starfield: ReactNode }) {
     globe.current?.flyTo(it.lon, it.lat, 'travel');
   }, []);
   const openPulse = useCallback((it: PulseItem) => {
+    const official = intelEvents.find(e => (e.id === it.id || e.earthId === it.id) && e.sourceSeverity);
+    if (official) { pickIntel(official); return; }
     const f = it.hex ? planet.emergencies?.find((x) => x.hex === it.hex) : undefined;
     if (f) { openFlight(f); return; }
     globe.current?.flyTo(it.lon, it.lat, 'travel');
     openDossier(it.lat, it.lon);
-  }, [planet, openFlight, openDossier]);
+  }, [planet, openFlight, openDossier, intelEvents]);
 
   // Shared link: once the catalog arrives, open the stream it names.
   const restored = useRef(false);

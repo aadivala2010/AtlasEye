@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { deduplicateIntel, INTEL_DEFAULT, matchesIntelGeography, planetIntel, readIntel, safeSourceUrl, writeIntel } from '../lib/intel';
+import { deduplicateIntel, INTEL_DEFAULT, matchesIntelGeography, planetIntel, pulseIntel, readIntel, safeSourceUrl, writeIntel } from '../lib/intel';
 import { parseGdelt } from '../lib/intel-news';
 import { parseCountries, parseCountryIndicators } from '../lib/worldbank-parsers';
 import { readScene, sceneQuery } from '../lib/explore';
@@ -66,6 +66,8 @@ const merged = deduplicateIntel([eonet, ...alerts]);
 assert.equal(merged.length, 1, 'matching GDACS identifiers link official reports across episodes');
 assert.equal(merged[0].sourceSeverity, 'Orange');
 assert.equal(merged[0].updatedAt, alerts[0].updatedAt, 'merged alerts retain the official update time');
+assert.equal(pulseIntel(alerts, now).length, 1, 'recent official Orange alerts appear in Pulse');
+assert.equal(pulseIntel(merged, now)[0]?.id, planet[0].earthId, 'shared EARTH alerts reuse one Pulse identifier');
 assert.equal(deduplicateIntel([planet[0], ...alerts]).length, 2, 'unrelated events never merge on proximity');
 console.log('GDACS selftest passed: coordinate validation, UTC dates, official severity and shared-identifier deduplication');
 assert.equal(ucdpCountry('United States')?.name, 'United States of America');

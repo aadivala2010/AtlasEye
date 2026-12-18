@@ -1,5 +1,6 @@
 import type { Planet } from './events';
 import type { IntelCountry } from './country-intel';
+import type { PulseItem } from './events';
 
 export const INTEL_CATEGORIES = {
   conflicts: { label: 'Conflicts', color: '#D18484', query: '(war OR ceasefire OR diplomacy OR sanctions)' },
@@ -50,6 +51,14 @@ export function matchesIntelGeography(event: IntelEvent, settings: IntelSettings
   if (settings.scope === 'country') return !!settings.countryCode && !!event.countryCodes?.includes(settings.countryCode);
   if (settings.scope === 'region') return !!settings.region && !!event.countryCodes?.some(code => countries?.some(c => c.code === code && c.region === settings.region));
   return true;
+}
+export function pulseIntel(events: IntelEvent[], now: number): PulseItem[] {
+  return events.filter(e => e.category === 'disasters' && e.status === 'Official report'
+    && (e.sourceSeverity === 'Red' || e.sourceSeverity === 'Orange')
+    && e.lat !== null && e.lon !== null && now - (e.updatedAt ?? e.observedAt) <= 3 * 86400_000)
+    .map(e => ({ id: e.earthId ?? e.id, kind: 'event', level: e.sourceSeverity === 'Red' ? 2 : 1,
+      title: e.title, detail: `GDACS ${e.sourceSeverity} alert · regional location`, at: e.updatedAt ?? e.observedAt,
+      lat: e.lat!, lon: e.lon! }));
 }
 export function safeSourceUrl(value: unknown): string | null {
   if (typeof value !== 'string' || value.length > 3000) return null;

@@ -112,7 +112,7 @@ export default function PulsePanel({ mode = 'pulse', items, selectedId, loading,
               <button
                 type="button"
                 onClick={() => onOpen(it)}
-                title={it.hex ? 'Track the aircraft' : 'Dossier on the spot'}
+                title={it.hex ? 'Track the aircraft' : it.detail.startsWith('GDACS') ? 'Open official alert in INTEL' : 'Dossier on the spot'}
                 className="shrink-0 rounded-[2px] px-2 font-mono text-[10px] uppercase tracking-[0.08em] text-tertiary opacity-60 transition-[opacity,color] duration-200 ease-atlas hover:text-accent group-hover:opacity-100"
               >
                 {it.hex ? 'Track' : 'Open'}
@@ -123,7 +123,7 @@ export default function PulsePanel({ mode = 'pulse', items, selectedId, loading,
       </div>
 
       <footer className="shrink-0 border-t border-subtle px-4 py-2 font-mono text-[10px] text-tertiary">
-        {mode === 'earth' ? 'USGS · NASA EONET' : 'USGS · NASA EONET · adsb.lol · The Space Devs · NOAA SWPC'}
+        {mode === 'earth' ? 'USGS · NASA EONET' : 'USGS · NASA EONET · GDACS · adsb.lol · The Space Devs · NOAA SWPC'}
       </footer>
     </div>
   );
