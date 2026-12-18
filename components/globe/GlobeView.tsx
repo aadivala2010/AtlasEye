@@ -209,9 +209,18 @@ const MIN_VIEW_DOT = Math.cos(9000 / 6371);
 /** Deepest level Esri still has real imagery for in the polar tile rows; at z4 they are flat filler. */
 const POLAR_Z = 3;
 
-function inTokyoTextureArea(map: MLMap): boolean {
+type DetailedCity = 'tokyo' | 'helsinki';
+const CITY_TILESETS: Record<DetailedCity, string> = {
+  tokyo: 'https://api.plateauview.mlit.go.jp/datacatalog/3dtiles/13-bldg-lod2-texture-2025/tileset.json',
+  helsinki: 'https://kartta.hel.fi/3d/mesh/Helsinki_2024/tileset.json',
+};
+
+function detailedCity(map: MLMap): DetailedCity | null {
+  if (map.getZoom() < 14) return null;
   const c = map.getCenter();
-  return map.getZoom() >= 14 && c.lng >= 139.68 && c.lng <= 139.85 && c.lat >= 35.62 && c.lat <= 35.75;
+  if (c.lng >= 139.68 && c.lng <= 139.85 && c.lat >= 35.62 && c.lat <= 35.75) return 'tokyo';
+  if (c.lng >= 24.83 && c.lng <= 25.25 && c.lat >= 60.12 && c.lat <= 60.30) return 'helsinki';
+  return null;
 }
 
 /** Satellite imagery, with a light OpenMapTiles overlay (borders, places) from whichever base style loaded. */
@@ -495,7 +504,8 @@ export default function GlobeView(props: Props) {
       map.setLayoutProperty('buildings', 'visibility', visibility);
     }
     if (map.getLayer('buildings')) {
-      const opacity = quality === 'photorealistic' && inTokyoTextureArea(map) ? 0.32 : 0.96;
+      const city = quality === 'photorealistic' ? detailedCity(map) : null;
+      const opacity = city === 'tokyo' ? 0.32 : city === 'helsinki' ? 0.2 : 0.96;
       if (map.getPaintProperty('buildings', 'fill-extrusion-opacity') !== opacity) {
         map.setPaintProperty('buildings', 'fill-extrusion-opacity', opacity);
       }
@@ -994,28 +1004,31 @@ export default function GlobeView(props: Props) {
     // The map is created once; later prop changes are applied by the effects below.
   }, []);
 
-  // Stream real textured buildings only for a close view of the districts covered by PLATEAU.
-  // Mapped buildings remain below these tiles where the textured dataset has gaps.
+  // Stream open city tiles only for close views; mapped buildings fill any data gaps.
   useEffect(() => {
     const map = mapRef.current;
     if (!ready || !map || sky.quality !== 'photorealistic' || !sky.terrain) return;
     let manager: ThreeDManager | null = null;
     let loading = false;
-    let failed = false;
+    let failedCity: DetailedCity | null = null;
     let generation = 0;
     let disposed = false;
+    let currentCity: DetailedCity | null = null;
     const clear = () => {
       generation++;
       loading = false;
-      if (mapRef.current === map && map.getLayer('tokyo-photogrammetry')) map.removeLayer('tokyo-photogrammetry');
+      if (mapRef.current === map && map.getLayer('city-photogrammetry')) map.removeLayer('city-photogrammetry');
       manager?.destroy();
       manager = null;
+      currentCity = null;
     };
-    const inCoverage = () => inTokyoTextureArea(map);
     const update = () => {
-      if (!inCoverage()) { if (manager || loading) clear(); return; }
-      if (manager || loading || failed) return;
+      const city = detailedCity(map);
+      if (!city) { if (manager || loading) clear(); return; }
+      if (currentCity && currentCity !== city) clear();
+      if (manager || loading || failedCity === city) return;
       loading = true;
+      currentCity = city;
       const request = ++generation;
       void (async () => {
         let next: ThreeDManager | null = null;
@@ -1023,18 +1036,16 @@ export default function GlobeView(props: Props) {
           const { ThreeDManager } = await import('maplibre-gl-three');
           next = new ThreeDManager();
           await next.init();
-          if (disposed || request !== generation || !inCoverage()) { next.destroy(); return; }
-          const layer = next.createLayer({ id: 'tokyo-photogrammetry' });
+          if (disposed || request !== generation || detailedCity(map) !== city) { next.destroy(); return; }
+          const layer = next.createLayer({ id: 'city-photogrammetry' });
           map.addLayer(layer, 'events');
           manager = next;
-          await layer.load3dTiles({
-            tilesetUrl: 'https://api.plateauview.mlit.go.jp/datacatalog/3dtiles/13-bldg-lod2-texture-2025/tileset.json',
-          });
+          await layer.load3dTiles({ tilesetUrl: CITY_TILESETS[city] });
           if (disposed || request !== generation) return;
         } catch (error) {
           if (request === generation && !disposed) {
-            failed = true;
-            console.warn('PLATEAU textured buildings unavailable; keeping mapped buildings.', error);
+            failedCity = city;
+            console.warn(`${city} textured city tiles unavailable; keeping mapped buildings.`, error);
             clear();
           } else next?.destroy();
         } finally {

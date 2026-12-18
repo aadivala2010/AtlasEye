@@ -100,6 +100,11 @@ export default function About() {
               Ministry of Land, Infrastructure, Transport and Tourism of Japan, under the Public Data License 1.0.
               Coverage is limited to selected Tokyo districts in Photorealistic detail mode.
             </Credit>
+            <Credit k="Helsinki 3D mesh">
+              Aerial photo derived city mesh © <a className="text-accent hover:underline" href="https://www.hel.fi/en/decision-making/information-on-helsinki/maps-and-geospatial-data/helsinki-3d">City of Helsinki</a>,
+              licensed under <a className="text-accent hover:underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+              Displayed in Photorealistic detail mode at street zoom.
+            </Credit>
             <Credit k="Sky">
               Live clouds and infrared from GOES-18, GOES-19 and Himawari-9 via{' '}
               <a className="text-accent hover:underline" href="https://worldview.earthdata.nasa.gov">NASA EOSDIS GIBS</a>, and

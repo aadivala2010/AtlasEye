@@ -343,9 +343,10 @@ Run `npm test`, `npm run typecheck`, and `npm run build` for validation; stop th
 
 Sky → Earth detail offers Standard, Enhanced, Photorealistic and Automatic. Terrain uses actual elevation at 1× scale.
 Enhanced adds OSM building extrusions; Automatic reduces geometry and canvas resolution on constrained devices.
-Photorealistic streams free textured PLATEAU LOD2 building tiles at close zoom in parts of central Tokyo, with
-semi-transparent mapped buildings filling gaps. Elsewhere the mapped building and satellite imagery fallback remains.
-PLATEAU's building models are not a continuous aerial photogrammetry mesh. Quality is included in shared links.
+Photorealistic streams the City of Helsinki's aerial photo derived 3D mesh and free textured PLATEAU LOD2
+building tiles at close zoom in parts of central Tokyo. Semi-transparent mapped buildings fill gaps. Elsewhere
+the mapped building and satellite imagery fallback remains. PLATEAU's building models are not a continuous aerial
+photogrammetry mesh. Quality is included in shared links.
 Real-time sunlight retains the existing UTC terminator and NASA city lights; imagery contains baked shadows.
 
 INTEL opens a compact, dismissible panel beside the globe. Enable multiple categories, choose 1 hour–7 days,

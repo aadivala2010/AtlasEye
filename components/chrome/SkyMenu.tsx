@@ -70,11 +70,11 @@ export default function SkyMenu({ sky, onChange }: { sky: Sky; onChange(next: Sk
             {([
               ['standard', 'Standard', 'Satellite imagery and terrain; fewer building details'],
               ['enhanced', 'Enhanced', 'True-scale terrain and OSM buildings where mapped'],
-              ['photorealistic', 'Photorealistic', 'Textured PLATEAU buildings in central Tokyo; mapped buildings elsewhere'],
+              ['photorealistic', 'Photorealistic', 'Helsinki aerial 3D mesh and textured Tokyo buildings; mapped buildings elsewhere'],
               ['automatic', 'Automatic', 'Select building detail and resolution for this device'],
             ] as const).map(([id, label, note]) => <Option key={id} on={(sky.quality ?? 'automatic') === id} label={label} note={note} role="radio" onClick={() => onChange({ ...sky, quality: id })} />)}
           </ul>
-          <p className="mt-2 text-[11px] leading-4 text-secondary">Photorealistic detail is available in selected Tokyo districts at street zoom. Elsewhere, buildings use mapped or estimated heights. Right-drag to tilt.</p>
+          <p className="mt-2 text-[11px] leading-4 text-secondary">Photo detail loads at street zoom in Helsinki and parts of Tokyo. Elsewhere, buildings use mapped or estimated heights. Right-drag to tilt.</p>
           <Heading className="mt-3">Senses</Heading>
           <ul className="flex flex-col" role="radiogroup" aria-label="Senses">
             <Option on={sky.sense === null} label="Off" role="radio" onClick={() => onChange({ ...sky, sense: null })} />
