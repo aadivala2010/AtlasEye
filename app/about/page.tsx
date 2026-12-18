@@ -95,6 +95,11 @@ export default function About() {
               <a className="text-accent hover:underline" href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9">Esri World Imagery</a>:
               Esri, Maxar, Earthstar Geographics, and the GIS User Community.
             </Credit>
+            <Credit k="Tokyo 3D buildings">
+              Textured building models from <a className="text-accent hover:underline" href="https://www.mlit.go.jp/plateau/">Project PLATEAU</a>,
+              Ministry of Land, Infrastructure, Transport and Tourism of Japan, under the Public Data License 1.0.
+              Coverage is limited to selected Tokyo districts in Photorealistic detail mode.
+            </Credit>
             <Credit k="Sky">
               Live clouds and infrared from GOES-18, GOES-19 and Himawari-9 via{' '}
               <a className="text-accent hover:underline" href="https://worldview.earthdata.nasa.gov">NASA EOSDIS GIBS</a>, and

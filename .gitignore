@@ -5,3 +5,4 @@ next-env.d.ts
 *.tsbuildinfo
 .vercel
 .env*
+/public/vendor/maplibre-gl-worker.mjs

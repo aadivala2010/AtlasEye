@@ -24,6 +24,7 @@ import ExploreLayers, { type ExploreMapProps } from './ExploreLayers';
 import { sourceStatus } from '@/lib/sources';
 import IntelLayers from './IntelLayers';
 import type { IntelEvent } from '@/lib/intel';
+import type { ThreeDManager } from 'maplibre-gl-three';
 
 export interface Camera { lon: number; lat: number; zoom: number; bearing?: number; pitch?: number }
 export interface GlobeHandle {
@@ -207,6 +208,11 @@ const SATELLITE_MAXZOOM = 19;
 const MIN_VIEW_DOT = Math.cos(9000 / 6371);
 /** Deepest level Esri still has real imagery for in the polar tile rows; at z4 they are flat filler. */
 const POLAR_Z = 3;
+
+function inTokyoTextureArea(map: MLMap): boolean {
+  const c = map.getCenter();
+  return map.getZoom() >= 14 && c.lng >= 139.68 && c.lng <= 139.85 && c.lat >= 35.62 && c.lat <= 35.75;
+}
 
 /** Satellite imagery, with a light OpenMapTiles overlay (borders, places) from whichever base style loaded. */
 function buildStyle(base: Base | null): StyleSpecification {
@@ -454,7 +460,7 @@ export default function GlobeView(props: Props) {
     const quality = cb.current.sky.quality ?? 'automatic';
     const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
     const modest = memory <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
-    const detailed = quality === 'enhanced' || (quality === 'automatic' && !modest);
+    const detailed = quality === 'enhanced' || quality === 'photorealistic' || (quality === 'automatic' && !modest);
     const ratio = Math.min(window.devicePixelRatio || 1, detailed ? 1.5 : 1);
     if (map.getPixelRatio() !== ratio) map.setPixelRatio(ratio);
     const z = map.getZoom();
@@ -487,6 +493,12 @@ export default function GlobeView(props: Props) {
     const visibility = on && detailed ? 'visible' : 'none';
     if (map.getLayer('buildings') && map.getLayoutProperty('buildings', 'visibility') !== visibility) {
       map.setLayoutProperty('buildings', 'visibility', visibility);
+    }
+    if (map.getLayer('buildings')) {
+      const opacity = quality === 'photorealistic' && inTokyoTextureArea(map) ? 0.32 : 0.96;
+      if (map.getPaintProperty('buildings', 'fill-extrusion-opacity') !== opacity) {
+        map.setPaintProperty('buildings', 'fill-extrusion-opacity', opacity);
+      }
     }
     if (z < 4 && map.getBearing() !== 0 && !map.isMoving()) map.easeTo({ bearing: 0, duration: 400 });
   };
@@ -577,6 +589,8 @@ export default function GlobeView(props: Props) {
       const zoom = initialCamera?.zoom ?? fitZoom(el);
       const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
       const modest = navigator.hardwareConcurrency <= 4 || (memory !== undefined && memory <= 4);
+      // MapLibre 6's worker is a separate module; Next cannot resolve its package-relative URL.
+      ml.setWorkerUrl('/vendor/maplibre-gl-worker.mjs');
       registerSky(ml);
       map = new ml.Map({
         container: el,
@@ -979,6 +993,59 @@ export default function GlobeView(props: Props) {
     };
     // The map is created once; later prop changes are applied by the effects below.
   }, []);
+
+  // Stream real textured buildings only for a close view of the districts covered by PLATEAU.
+  // Mapped buildings remain below these tiles where the textured dataset has gaps.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map || sky.quality !== 'photorealistic' || !sky.terrain) return;
+    let manager: ThreeDManager | null = null;
+    let loading = false;
+    let failed = false;
+    let generation = 0;
+    let disposed = false;
+    const clear = () => {
+      generation++;
+      loading = false;
+      if (mapRef.current === map && map.getLayer('tokyo-photogrammetry')) map.removeLayer('tokyo-photogrammetry');
+      manager?.destroy();
+      manager = null;
+    };
+    const inCoverage = () => inTokyoTextureArea(map);
+    const update = () => {
+      if (!inCoverage()) { if (manager || loading) clear(); return; }
+      if (manager || loading || failed) return;
+      loading = true;
+      const request = ++generation;
+      void (async () => {
+        let next: ThreeDManager | null = null;
+        try {
+          const { ThreeDManager } = await import('maplibre-gl-three');
+          next = new ThreeDManager();
+          await next.init();
+          if (disposed || request !== generation || !inCoverage()) { next.destroy(); return; }
+          const layer = next.createLayer({ id: 'tokyo-photogrammetry' });
+          map.addLayer(layer, 'events');
+          manager = next;
+          await layer.load3dTiles({
+            tilesetUrl: 'https://api.plateauview.mlit.go.jp/datacatalog/3dtiles/13-bldg-lod2-texture-2025/tileset.json',
+          });
+          if (disposed || request !== generation) return;
+        } catch (error) {
+          if (request === generation && !disposed) {
+            failed = true;
+            console.warn('PLATEAU textured buildings unavailable; keeping mapped buildings.', error);
+            clear();
+          } else next?.destroy();
+        } finally {
+          if (request === generation) loading = false;
+        }
+      })();
+    };
+    map.on('moveend', update);
+    update();
+    return () => { disposed = true; map.off('moveend', update); clear(); };
+  }, [ready, sky.quality, sky.terrain]);
 
   // ── pins ───────────────────────────────────────────────────────────────────
   useEffect(() => {

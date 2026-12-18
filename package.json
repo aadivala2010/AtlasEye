@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/copy-maplibre-worker.cjs",
     "dev": "next dev",
+    "prebuild": "node scripts/copy-maplibre-worker.cjs",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
@@ -14,13 +16,16 @@
     "extras": "tsx scripts/import-extras.ts"
   },
   "dependencies": {
+    "3d-tiles-renderer": "^0.5.5",
     "geist": "^1.7.2",
     "hls.js": "^1.7.3",
     "maplibre-gl": "^6.22.0",
+    "maplibre-gl-three": "^3.1.0",
     "next": "^15.5.26",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "satellite.js": "^6.0.2",
+    "three": "^0.187.0",
     "zod": "^4.6.5"
   },
   "devDependencies": {

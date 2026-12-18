@@ -341,9 +341,11 @@ Run `npm test`, `npm run typecheck`, and `npm run build` for validation; stop th
 
 ## Earth and INTEL upgrade stages
 
-Sky → Earth detail offers Standard, Enhanced and Automatic. Terrain uses actual elevation at 1× scale.
+Sky → Earth detail offers Standard, Enhanced, Photorealistic and Automatic. Terrain uses actual elevation at 1× scale.
 Enhanced adds OSM building extrusions; Automatic reduces geometry and canvas resolution on constrained devices.
-These are mapped/estimated building heights, not textured photogrammetry. Quality is included in shared links.
+Photorealistic streams free textured PLATEAU LOD2 building tiles at close zoom in parts of central Tokyo, with
+semi-transparent mapped buildings filling gaps. Elsewhere the mapped building and satellite imagery fallback remains.
+PLATEAU's building models are not a continuous aerial photogrammetry mesh. Quality is included in shared links.
 Real-time sunlight retains the existing UTC terminator and NASA city lights; imagery contains baked shadows.
 
 INTEL opens a compact, dismissible panel beside the globe. Enable multiple categories, choose 1 hour–7 days,
@@ -395,8 +397,8 @@ Pulse includes recent official GDACS Orange/Red regional alerts when opened. Rep
 represented by a shared EARTH event are suppressed there. Opening an alert shows its provenance
 in INTEL; browser notifications continue to use the existing EARTH/Pulse criteria.
 
-Still pending from the full master brief: Google/Cesium 3D Tiles compatibility and authorized access,
-photorealistic coverage/fallback testing, adaptive FPS feedback, GDELT geographic
+Still pending from the full master brief: Google/Cesium 3D Tiles access and licensed worldwide photorealistic coverage,
+adaptive FPS feedback, GDELT geographic
 context, country news/conflict aggregation, broader source-backed geographic coverage, and
 optional ACLED/NTSB/Radar enrichment. These integrations are not represented as working or
 replaced with simulated data.

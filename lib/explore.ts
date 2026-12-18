@@ -33,7 +33,7 @@ export function readScene(search: string): Scene {
   if (p.has('layers')) for (const key of Object.keys(layers) as (keyof Layers)[]) layers[key] = p.get('layers')!.split(',').includes(key);
   const sky = { ...SKY_DEFAULT };
   const quality = p.get('quality');
-  if (quality === 'standard' || quality === 'enhanced' || quality === 'automatic') sky.quality = quality;
+  if (quality === 'standard' || quality === 'enhanced' || quality === 'photorealistic' || quality === 'automatic') sky.quality = quality;
   if (p.has('sky')) {
     const on = p.get('sky')!.split(',');
     for (const key of ['live', 'clouds', 'night', 'aurora', 'lightning', 'terrain'] as const) sky[key] = on.includes(key);

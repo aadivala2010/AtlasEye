@@ -668,6 +668,7 @@ export default function AtlasEye({ starfield }: { starfield: ReactNode }) {
           (layers.radio || station) && 'Radio: Radio Browser',
           other?.kind === 'dossier' && 'Open-Meteo (CC BY 4.0) · Wikipedia · Panoramax',
           sky.terrain && 'Terrain: Mapzen',
+          sky.terrain && sky.quality === 'photorealistic' && 'Tokyo 3D buildings: Project PLATEAU / MLIT (P.D.L. 1.0)',
           weather.alerts && 'Warnings: NOAA NWS (U.S.)',
           weather.cyclones && 'Forecast tracks: NHC / CPHC',
           weather.radar && 'Radar: RainViewer',
