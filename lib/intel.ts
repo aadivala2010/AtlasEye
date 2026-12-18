@@ -20,6 +20,10 @@ export interface IntelEvent {
   eventTime: number | null; publishedAt: number | null; observedAt: number; retrievedAt: number;
   sourceName: string; sourceUrl: string; status: 'Official report' | 'Reported';
   earthId?: string;
+  updatedAt?: number;
+  sourceSeverity?: string;
+  countryCodes?: string[];
+  relatedSources?: { name: string; url: string }[];
 }
 export interface IntelFeed { events: IntelEvent[]; updatedAt: number | null; status: 'ok' | 'stale' | 'unavailable' }
 export interface IntelSettings { categories: IntelCategory[]; hours: number; selected: string; query: string; scope: 'world' | 'viewport' }
@@ -47,13 +51,30 @@ export function safeSourceUrl(value: unknown): string | null {
   } catch { return null; }
 }
 export function deduplicateIntel(events: IntelEvent[]): IntelEvent[] {
-  // Exact normalized source URLs only: syndicated coverage is not independent corroboration.
-  const seen = new Set<string>();
-  return events.filter(e => {
-    const key = e.sourceUrl;
-    if (seen.has(key)) return false;
-    seen.add(key); return true;
-  }).sort((a, b) => b.observedAt - a.observedAt);
+  // Only shared URLs/official event identifiers establish duplicates, never proximity alone.
+  const key = (url: string) => {
+    try {
+      const u = new URL(url);
+      if ((u.hostname === 'gdacs.org' || u.hostname.endsWith('.gdacs.org')) && u.searchParams.has('eventid') && u.searchParams.has('eventtype')) return `gdacs:${u.searchParams.get('eventtype')}:${u.searchParams.get('eventid')}`;
+    } catch { /* invalid source cannot match */ }
+    return url;
+  };
+  const seen = new Map<string, IntelEvent>(), out: IntelEvent[] = [];
+  for (const event of events) {
+    const keys = [event.sourceUrl, ...(event.relatedSources ?? []).map(s => s.url)].map(key);
+    const existing = keys.map(k => seen.get(k)).find(Boolean);
+    if (existing) {
+      existing.relatedSources = [...new Map([...(existing.relatedSources ?? []), { name: event.sourceName, url: event.sourceUrl }, ...(event.relatedSources ?? [])].filter(s => s.url !== existing.sourceUrl).map(s => [s.url, s])).values()];
+      existing.sourceSeverity ??= event.sourceSeverity;
+      existing.countryCodes ??= event.countryCodes;
+      if (event.updatedAt) existing.updatedAt = Math.max(existing.updatedAt ?? 0, event.updatedAt);
+      for (const k of keys) seen.set(k, existing);
+    } else {
+      const copy = { ...event }; out.push(copy);
+      for (const k of keys) seen.set(k, copy);
+    }
+  }
+  return out.sort((a, b) => (b.updatedAt ?? b.observedAt) - (a.updatedAt ?? a.observedAt));
 }
 export function planetIntel(planet: Planet, retrievedAt: number): IntelEvent[] {
   return [
@@ -64,6 +85,7 @@ export function planetIntel(planet: Planet, retrievedAt: number): IntelEvent[] {
     ...(planet.events ?? []).map((e): IntelEvent => ({ id: `v:${e.id}`, earthId: `v:${e.id}`, category: 'disasters', title: e.title,
       summary: [e.category, e.magnitude].filter(Boolean).join(' · '), lat: e.lat, lon: e.lon, location: e.title, precision: 'region',
       eventTime: e.at, publishedAt: null, observedAt: e.at, retrievedAt, sourceName: 'NASA EONET',
+      relatedSources: (e.sourceUrls ?? []).flatMap(url => { const safe = safeSourceUrl(url); return safe ? [{ name: new URL(safe).hostname, url: safe }] : []; }),
       sourceUrl: `https://eonet.gsfc.nasa.gov/api/v3/events/${encodeURIComponent(e.id)}`, status: 'Official report' })),
     ...(planet.launches ?? []).map((l): IntelEvent => ({ id: `l:${l.id}`, category: 'space', title: l.name, summary: `${l.provider} · ${l.status}. Launch times may change.`,
       lat: l.lat, lon: l.lon, location: l.pad, precision: 'point', eventTime: l.net, publishedAt: null, observedAt: l.net, retrievedAt,

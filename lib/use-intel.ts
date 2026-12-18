@@ -1,9 +1,12 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { INTEL_CATEGORIES, type IntelCategory, type IntelFeed } from './intel';
+import { useFeed, useSources } from './sources';
 
 export function useIntel(on: boolean, categories: IntelCategory[]) {
   const [feeds, setFeeds] = useState<Partial<Record<IntelCategory, IntelFeed>>>({});
+  const gdacs = useFeed<IntelFeed>('GDACS disasters', on && categories.includes('disasters') ? '/api/intel/disasters' : null, 600_000, value => value);
+  const failed = useSources().find(s => s.id === 'GDACS disasters')?.error ?? false;
   const key = categories.filter(id => INTEL_CATEGORIES[id].query).sort().join(',');
   useEffect(() => {
     if (!on || !key) return;
@@ -26,5 +29,5 @@ export function useIntel(on: boolean, categories: IntelCategory[]) {
     void tick();
     return () => { ctrl.abort(); clearTimeout(timer); };
   }, [on, key]);
-  return feeds;
+  return useMemo(() => ({ ...feeds, ...(gdacs ? { disasters: failed ? { ...gdacs, status: 'stale' as const } : gdacs } : failed ? { disasters: { events: [], updatedAt: null, status: 'unavailable' as const } } : {}) }), [feeds, gdacs, failed]);
 }

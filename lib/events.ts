@@ -15,6 +15,7 @@ export interface EarthEvent {
   /** Every point position up to the moment, oldest first (a storm's track). */
   track: [number, number][];
   magnitude?: string;
+  sourceUrls?: string[];
 }
 
 export interface Launch {
@@ -59,6 +60,7 @@ export const parseQuakes = (j: QuakeJson): Quake[] => j.features
 interface EonetJson {
   events: {
     id: string; title: string; categories: { id: string }[];
+    sources?: { url?: string }[];
     geometry: { date: string; type: string; coordinates: unknown; magnitudeValue?: number | null; magnitudeUnit?: string | null }[];
   }[];
 }
@@ -77,6 +79,7 @@ export function parseEonet(j: EonetJson, t = Infinity): EarthEvent[] {
       id: e.id, title: e.title, category: e.categories[0]?.id ?? 'other', at: last.at, lon: last.pt[0], lat: last.pt[1],
       track: geo.map((g) => g.pt!),
       magnitude: last.magnitudeValue ? `${last.magnitudeValue} ${last.magnitudeUnit ?? ''}`.trim() : undefined,
+      ...(e.sources?.length ? { sourceUrls: e.sources.flatMap(s => typeof s.url === 'string' ? [s.url] : []) } : {}),
     });
   }
   return out;

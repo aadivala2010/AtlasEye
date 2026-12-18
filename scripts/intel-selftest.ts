@@ -3,6 +3,7 @@ import { deduplicateIntel, INTEL_DEFAULT, planetIntel, readIntel, safeSourceUrl,
 import { parseGdelt } from '../lib/intel-news';
 import { parseCountries, parseCountryIndicators } from '../lib/worldbank-parsers';
 import { readScene, sceneQuery } from '../lib/explore';
+import { parseGdacs } from '../lib/gdacs';
 
 const now = Date.UTC(2026, 10, 25, 12);
 const item = { title: 'Published report', url: 'https://example.org/story?utm_source=test', seendate: '20261125T110000Z', sourcecountry: 'United States' };
@@ -42,3 +43,16 @@ const countryScene = { ...readScene(''), target: { kind: 'dossier' as const, lat
 assert.deepEqual(readScene(sceneQuery(countryScene)).target, countryScene.target);
 assert.equal(readScene('?target=dossier&at=0,0&country=../key').target && 'countryCode' in readScene('?target=dossier&at=0,0&country=../key').target!, false);
 console.log('country selftest passed: aggregate exclusion, missing coordinates, indicator dates, zero values and shared country dossiers');
+const gdacsFeature = { geometry: { type: 'Point', coordinates: [10, 20] }, properties: { eventtype: 'FL', eventid: 123, name: 'Flood alert', description: 'Official assessment', country: 'Test region', fromdate: '2026-11-20T12:00:00', datemodified: '2026-11-25T10:00:00', alertlevel: 'Orange', url: { report: 'https://www.gdacs.org/report.aspx?eventid=123&eventtype=FL&episodeid=2' }, affectedcountries: [{ iso3: 'ITA' }] } };
+const alerts = parseGdacs({ type: 'FeatureCollection', features: [gdacsFeature, { ...gdacsFeature, geometry: { type: 'Point', coordinates: [181, 20] } }] }, now);
+assert.equal(alerts.length, 1);
+assert.equal(alerts[0].updatedAt, Date.UTC(2026, 10, 25, 10), 'offset-free GDACS timestamps are UTC');
+assert.equal(alerts[0].sourceSeverity, 'Orange');
+assert.equal(alerts[0].precision, 'region', 'regional centroids must not be presented as exact locations');
+const eonet = { ...planet[0], relatedSources: [{ name: 'GDACS', url: 'https://www.gdacs.org/report.aspx?eventtype=FL&eventid=123' }] };
+const merged = deduplicateIntel([eonet, ...alerts]);
+assert.equal(merged.length, 1, 'matching GDACS identifiers link official reports across episodes');
+assert.equal(merged[0].sourceSeverity, 'Orange');
+assert.equal(merged[0].updatedAt, alerts[0].updatedAt, 'merged alerts retain the official update time');
+assert.equal(deduplicateIntel([planet[0], ...alerts]).length, 2, 'unrelated events never merge on proximity');
+console.log('GDACS selftest passed: coordinate validation, UTC dates, official severity and shared-identifier deduplication');

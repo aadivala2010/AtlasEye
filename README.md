@@ -372,7 +372,14 @@ successful responses during background refresh failures. A capital's Dossier can
 `GET /api/intel/countries` lists non-aggregate countries/territories; `GET /api/intel/country/USA` returns a dated profile.
 
 No new dependencies, accounts, environment variables or paid services are required for these stages.
+GDACS adds official disaster alerts through its documented `Events/geteventlist/latest` GeoJSON API,
+cached for ten minutes at `/api/intel/disasters`. It requests up to 100 alerts modified in the past seven days;
+this is the provider's returned alert coverage, not a complete inventory of all disasters. Source severity,
+update times and regional-centroid precision remain explicit. EONET references to identical GDACS event IDs
+merge into one item with both source links; proximity alone never merges events. GDACS failure leaves Earth
+feeds available. Attribution: GDACS, European Commission Joint Research Centre and United Nations.
+
 Still pending from the full master brief: Google/Cesium 3D Tiles compatibility and authorized access,
 photorealistic coverage/fallback testing, adaptive FPS feedback, manual night lighting, GDELT geographic
-context, country news/conflict aggregation, GDACS, UCDP, optional ACLED/NTSB/Radar enrichment, and regional
+context, country news/conflict aggregation, UCDP, optional ACLED/NTSB/Radar enrichment, and regional
 filters. These integrations are not represented as working or replaced with simulated data.

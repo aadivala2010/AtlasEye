@@ -49,17 +49,21 @@ export default function IntelPanel(p: Props) {
     <div role="status" className="mt-2 text-[11px] leading-4 text-secondary">
       {p.settings.categories.filter(id => id !== 'disasters').map(id => <p key={id}>{INTEL_CATEGORIES[id].label}: {p.feeds[id]?.status ?? 'queued / loading'}{p.feeds[id]?.updatedAt ? ` · fetched ${date(p.feeds[id]!.updatedAt!)}` : ''}</p>)}
       {p.settings.categories.includes('disasters') && <p>Disasters: {p.earthReady ? 'shared USGS / EONET feeds' : 'waiting for Earth feeds'}</p>}
+      {p.settings.categories.includes('disasters') && <p>GDACS: {p.feeds.disasters?.status ?? 'loading'}{p.feeds.disasters?.updatedAt ? ` · fetched ${date(p.feeds.disasters.updatedAt)}` : ''}</p>}
     </div>
     {selected && <article className="mt-3 border-t border-strong pt-3">
       <div className="label">{INTEL_CATEGORIES[selected.category].label} · {selected.status}</div>
       <h3 className="mt-2 text-sm font-medium text-primary">{selected.title}</h3>
       <p className="mt-2 text-xs leading-5 text-secondary">{selected.summary}</p>
       <dl className="mt-2 space-y-1 text-[11px] text-secondary">
+        {selected.sourceSeverity && <div><dt className="inline">GDACS alert: </dt><dd className="inline">{selected.sourceSeverity}</dd></div>}
         <div><dt className="inline">Location: </dt><dd className="inline">{selected.location} · {selected.precision}</dd></div>
         <div><dt className="inline">{selected.eventTime ? 'Event' : 'Indexed'}: </dt><dd className="inline">{date(selected.eventTime ?? selected.observedAt)}</dd></div>
         <div><dt className="inline">Retrieved: </dt><dd className="inline">{date(selected.retrievedAt)}</dd></div>
+        {selected.updatedAt && <div><dt className="inline">Source updated: </dt><dd className="inline">{date(selected.updatedAt)}</dd></div>}
       </dl>
       <a href={selected.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-2 block min-h-8 text-xs text-accent underline">Open source · {selected.sourceName} ↗</a>
+      {selected.relatedSources?.map(source => <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" className="block min-h-8 text-xs text-accent underline">Related source · {source.name} ↗</a>)}
       {selected.lat !== null && selected.lon !== null && <button type="button" className="min-h-9 text-xs text-accent" onClick={() => p.onDossier(selected.lat!, selected.lon!)}>Explore location in Dossier</button>}
       <button type="button" className="ml-3 min-h-9 text-xs text-secondary" onClick={() => p.onChange({ ...p.settings, selected: '' })}>Close report</button>
     </article>}

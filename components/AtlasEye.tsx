@@ -232,7 +232,7 @@ export default function AtlasEye({ starfield }: { starfield: ReactNode }) {
   ]), [planet, intel.categories, intelFeeds]);
   const visibleIntel = useMemo(() => {
     const since = Date.now() - intel.hours * 3600_000, query = intel.query.toLocaleLowerCase();
-    return intelEvents.filter(e => intel.categories.includes(e.category) && e.observedAt >= since
+    return intelEvents.filter(e => intel.categories.includes(e.category) && (e.updatedAt ?? e.observedAt) >= since
       && (!query || `${e.title} ${e.location} ${e.id}`.toLocaleLowerCase().includes(query))
       && (intel.scope !== 'viewport' || (bounds && e.lon !== null && e.lat !== null && e.lat >= bounds[1] && e.lat <= bounds[3]
         && (!camera.current || distanceKm(camera.current.lat, camera.current.lon, e.lat, e.lon) < 10000)
@@ -655,6 +655,7 @@ export default function AtlasEye({ starfield }: { starfield: ReactNode }) {
           (sky.live || sky.lightning) && '© EUMETSAT',
           sky.aurora && 'Aurora: NOAA SWPC',
           (layers.events || pulseOpen || earthOpen) && 'Events: USGS · NASA EONET · NASA FIRMS · The Space Devs',
+          intelEnabled && intel.categories.includes('disasters') && 'Disaster alerts: GDACS · EC-JRC / UN',
           (layers.satellites || satId !== null) && 'Orbits: CelesTrak',
           (layers.radio || station) && 'Radio: Radio Browser',
           other?.kind === 'dossier' && 'Open-Meteo (CC BY 4.0) · Wikipedia · Panoramax',
