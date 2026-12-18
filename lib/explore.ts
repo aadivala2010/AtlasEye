@@ -39,6 +39,9 @@ export function readScene(search: string): Scene {
     for (const key of ['live', 'clouds', 'night', 'aurora', 'lightning', 'terrain'] as const) sky[key] = on.includes(key);
     sky.sense = ['rain', 'snow', 'smoke'].find((s) => on.includes(s)) as Sky['sense'] ?? null;
   }
+  const lighting = p.get('lighting');
+  sky.lighting = lighting === 'day' || lighting === 'night' || lighting === 'automatic' ? lighting : sky.night ? 'automatic' : 'day';
+  sky.night = sky.lighting !== 'day';
   const weather = { ...WEATHER_OFF };
   for (const key of Object.keys(weather) as (keyof WeatherLayers)[]) weather[key] = (p.get('weather') ?? '').split(',').includes(key);
   let target: Target | null = null;
@@ -61,6 +64,7 @@ export function sceneQuery(s: Scene): string {
   p.set('sky', [...Object.entries(s.sky).filter(([k, v]) => k !== 'sense' && v === true).map(([k]) => k), ...(s.sky.sense ? [s.sky.sense] : [])].join(','));
   p.set('snap', s.snapshots ? '1' : '0');
   if (s.sky.quality) p.set('quality', s.sky.quality);
+  if (s.sky.lighting && s.sky.lighting !== 'automatic') p.set('lighting', s.sky.lighting);
   const weather = Object.entries(s.weather).filter(([, on]) => on).map(([id]) => id).join(',');
   if (weather) p.set('weather', weather);
   const t = s.target;

@@ -17,6 +17,11 @@ assert.deepEqual(readScene(sceneQuery(scene)), scene);
 assert.deepEqual(readScene('?layers=&sky=').layers, Object.fromEntries(Object.keys(DEFAULT_LAYERS).map((k) => [k, false])));
 assert.equal(readScene('?sky=INVALID').sky.sense, null);
 assert.equal(readScene('?quality=INVALID').sky.quality, 'automatic');
+for (const lighting of ['day', 'night', 'automatic'] as const) {
+  const sky = { ...scene.sky, lighting, night: lighting !== 'day' };
+  assert.deepEqual(readScene(sceneQuery({ ...scene, sky })).sky, sky);
+}
+assert.equal(readScene('?sky=terrain').sky.lighting, 'day', 'old links without night retain daytime imagery');
 for (const quality of ['standard', 'enhanced', 'automatic'] as const) {
   assert.equal(readScene(sceneQuery({ ...scene, sky: { ...scene.sky, quality } })).sky.quality, quality);
 }

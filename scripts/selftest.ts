@@ -176,6 +176,8 @@ assert.equal(cloudsDate(Date.UTC(2026, 0, 1, 12, 0)), '2025-12-31'); // across a
   assert.match(past.clouds![0], /MODIS_Terra_CorrectedReflectance_TrueColor\/default\/2005-07-01\//);
   assert.equal(past['live-goes-east']?.[0], 'live://goes-east/clouds/2005-07-01T12:00:00Z/{z}/{x}/{y}');
   assert.equal(past.night?.[0], `night://${Date.UTC(2005, 6, 1, 12)}/{z}/{x}/{y}`);
+  assert.equal(skyTiles({ ...SKY_DEFAULT, lighting: 'day', night: false }, { t: null, now, frames: null, aurora: 0 }).night, null);
+  assert.equal(skyTiles({ ...SKY_DEFAULT, lighting: 'night' }, { t: null, now, frames: null, aurora: 0 }).night?.[0], 'night://manual/{z}/{x}/{y}');
 }
 
 // Fires: FIRMS rows sharing a ~2 km cell merge (FRP summed); low-confidence detections are dropped.

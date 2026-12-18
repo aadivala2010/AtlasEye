@@ -25,6 +25,8 @@ export interface Sky {
   clouds: boolean;
   /** The night side, with its city lights. */
   night: boolean;
+  /** Explicit lighting; absent on older links, where `night` selects automatic or day. */
+  lighting?: 'day' | 'night' | 'automatic';
   aurora: boolean;
   lightning: boolean;
   sense: SenseId | null;
@@ -44,7 +46,8 @@ export const SKY_BLEND = { 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.8, '
 /** No sky at all: what MapLibre itself falls back to (the starfield shows around the globe). */
 export const SKY_OFF = { 'sky-color': 'transparent', 'horizon-color': 'transparent', 'fog-color': 'transparent', 'fog-ground-blend': 1, 'atmosphere-blend': 0 };
 
-export const SKY_DEFAULT: Sky = { live: false, clouds: false, night: true, aurora: false, lightning: false, sense: null, terrain: true, quality: 'automatic' };
+export const SKY_DEFAULT: Sky = { live: false, clouds: false, night: true, lighting: 'automatic', aurora: false, lightning: false, sense: null, terrain: true, quality: 'automatic' };
+export const lightingMode = (sky: Sky) => sky.lighting ?? (sky.night ? 'automatic' : 'day');
 
 // ── the geostationary ring ─────────────────────────────────────────────────
 
@@ -262,7 +265,7 @@ let shadeAxes: ReturnType<typeof tileAxes> | null = null;
  * there are no per-tile holes while the time changes, and it costs one 512² pass instead of a pass
  * per visible tile.
  */
-export function drawShade(canvas: HTMLCanvasElement, when: number) {
+export function drawShade(canvas: HTMLCanvasElement, when: number, manualNight = false) {
   canvas.width = canvas.height = SHADE_SIZE;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -273,7 +276,7 @@ export function drawShade(canvas: HTMLCanvasElement, when: number) {
     for (let c = 0; c < SHADE_SIZE; c++) {
       const k = 4 * (r * SHADE_SIZE + c);
       img.data.set(NIGHT_RGB, k);
-      img.data[k + 3] = 255 * NIGHT_MAX * (1 - daylight(sun.a[r] + sun.b[r] * sun.c[c]));
+      img.data[k + 3] = 255 * NIGHT_MAX * (manualNight ? 1 : 1 - daylight(sun.a[r] + sun.b[r] * sun.c[c]));
     }
   }
   ctx.putImageData(img, 0, 0);
@@ -302,11 +305,12 @@ const loadNight: AddProtocolAction = async ({ url }) => {
   const { width: w, height: h } = src;
   const px = new Uint8ClampedArray(src.data);
   const { lat, lon } = tileAxes(z, x, y, w);
-  const sun = sunAxes(lat, lon, Number(parts[0]));
+  const manualNight = parts[0] === 'manual';
+  const sun = manualNight ? null : sunAxes(lat, lon, Number(parts[0]));
   for (let r = 0; r < h; r++) {
     for (let c = 0; c < w; c++) {
       const k = 4 * (r * w + c);
-      const night = 1 - daylight(sun.a[r] + sun.b[r] * sun.c[c]);
+      const night = manualNight ? 1 : 1 - daylight(sun!.a[r] + sun!.b[r] * sun!.c[c]);
       px[k + 3] = night > 0 ? 255 * NIGHT_MAX * night * smooth(24, 110, Math.max(px[k], px[k + 1], px[k + 2])) : 0;
     }
   }
@@ -430,7 +434,8 @@ export function skyTiles(sky: Sky, w: When): Record<string, string[] | null> {
     ? [`gibs://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${truecolor}/default/${day}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`]
     : null;
 
-  out.night = sky.night ? [`night://${floorTo(at, 5)}/{z}/{x}/{y}`] : null;
+  const lighting = lightingMode(sky);
+  out.night = lighting === 'day' ? null : [`night://${lighting === 'night' ? 'manual' : floorTo(at, 5)}/{z}/{x}/{y}`];
 
   const ringMode = sky.live ? 'clouds' : null;
   for (const g of GEO) {

@@ -380,6 +380,6 @@ merge into one item with both source links; proximity alone never merges events.
 feeds available. Attribution: GDACS, European Commission Joint Research Centre and United Nations.
 
 Still pending from the full master brief: Google/Cesium 3D Tiles compatibility and authorized access,
-photorealistic coverage/fallback testing, adaptive FPS feedback, manual night lighting, GDELT geographic
+photorealistic coverage/fallback testing, adaptive FPS feedback, GDELT geographic
 context, country news/conflict aggregation, UCDP, optional ACLED/NTSB/Radar enrichment, and regional
 filters. These integrations are not represented as working or replaced with simulated data.

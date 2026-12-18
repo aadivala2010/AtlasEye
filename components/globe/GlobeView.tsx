@@ -11,7 +11,7 @@ import type { Stream } from '@/lib/stream';
 import { unitVector } from '@/lib/geo';
 import { subsolarPoint, sunAltitude } from '@/lib/solar';
 import {
-  OVERLAYS, OVERLAY_IDS, SHADE_COORDS, SKY_BLEND, SKY_DAY, SKY_NIGHT, SKY_OFF, TERRAIN, drawShade, fadeBy, registerSky, skyTiles, useAurora, useClock, useGeoFrames, type Sky,
+  OVERLAYS, OVERLAY_IDS, SHADE_COORDS, SKY_BLEND, SKY_DAY, SKY_NIGHT, SKY_OFF, TERRAIN, drawShade, fadeBy, lightingMode, registerSky, skyTiles, useAurora, useClock, useGeoFrames, type Sky,
 } from '@/lib/sky';
 import { readout } from '@/lib/readout';
 import { formatAlt, project, type Flight } from '@/lib/flights';
@@ -472,7 +472,8 @@ export default function GlobeView(props: Props) {
     }
     const c = map.getCenter();
     const altitude = sunAltitude(c.lat, c.lng, subsolarPoint(new Date()));
-    const night = cb.current.sky.night && altitude < -6;
+    const lighting = lightingMode(cb.current.sky);
+    const night = lighting === 'night' || (lighting === 'automatic' && altitude < -6);
     const skyKey = `${want}:${night}`;
     if (skyKey !== appliedHorizon.current) {
       appliedHorizon.current = skyKey;
@@ -1007,16 +1008,18 @@ export default function GlobeView(props: Props) {
   useEffect(() => {
     const map = mapRef.current;
     if (!ready || !map || !shadeCanvas.current) return;
-    map.setLayoutProperty('shade', 'visibility', sky.night ? 'visible' : 'none');
+    const lighting = lightingMode(sky);
+    map.setLayoutProperty('shade', 'visibility', lighting !== 'day' ? 'visible' : 'none');
     const at = time ?? minute;
-    if (!sky.night || at === shadeAt.current) return;
-    shadeAt.current = at;
-    drawShade(shadeCanvas.current, at);
+    const key = lighting === 'night' ? -1 : at;
+    if (lighting === 'day' || key === shadeAt.current) return;
+    shadeAt.current = key;
+    drawShade(shadeCanvas.current, at, lighting === 'night');
     // A still canvas source re-uploads only while playing: play for one frame.
     const src = map.getSource<CanvasSource>('shade');
     src?.play();
     map.once('render', () => src?.pause());
-  }, [ready, sky.night, time, minute]);
+  }, [ready, sky.night, sky.lighting, time, minute]);
   useEffect(() => {
     const map = mapRef.current;
     if (!ready || !map) return;
@@ -1088,7 +1091,7 @@ export default function GlobeView(props: Props) {
     if (ready && map) apply3d(map);
     // apply3d reads the toggle through cb.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, sky.terrain, sky.quality, sky.night, minute]);
+  }, [ready, sky.terrain, sky.quality, sky.night, sky.lighting, minute]);
 
   // ── radio ──────────────────────────────────────────────────────────────────
   const { stations, radioId } = props;

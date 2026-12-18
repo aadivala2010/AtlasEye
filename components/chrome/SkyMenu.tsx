@@ -1,13 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { SENSES, type SenseId, type Sky } from '@/lib/sky';
+import { SENSES, lightingMode, type SenseId, type Sky } from '@/lib/sky';
 import { IconCloud } from './icons';
 import { cloudsDate } from '@/lib/time';
 
-const TOGGLES: { key: Exclude<keyof Sky, 'sense' | 'quality'>; label: string; note: string }[] = [
+const TOGGLES: { key: Exclude<keyof Sky, 'sense' | 'quality' | 'lighting' | 'night'>; label: string; note: string }[] = [
   { key: 'live', label: 'Live clouds', note: 'Five geostationary satellites, a new frame every 10–15 min' },
-  { key: 'night', label: 'Real-time sunlight', note: 'UTC day/night boundary and city lights; off for daytime imagery' },
   { key: 'clouds', label: 'Daily pass', note: 'One day’s true-colour composite (NASA VIIRS, yesterday)' },
   { key: 'aurora', label: 'Aurora', note: 'NOAA’s aurora nowcast, updated every few minutes' },
   { key: 'lightning', label: 'Lightning', note: 'Europe, Africa & the Atlantic (Meteosat), every 5 min' },
@@ -56,6 +55,14 @@ export default function SkyMenu({ sky, onChange }: { sky: Sky; onChange(next: Sk
             {TOGGLES.map(({ key, label, note }) => (
               <Option key={key} on={sky[key]} label={label} note={note} role="switch" onClick={() => onChange({ ...sky, [key]: !sky[key] })} />
             ))}
+          </ul>
+          <Heading className="mt-3">Sunlight</Heading>
+          <ul className="flex flex-col" role="radiogroup" aria-label="Sunlight">
+            {([
+              ['automatic', 'Real-time', 'UTC day/night boundary and city lights'],
+              ['day', 'Day', 'Daytime imagery everywhere'],
+              ['night', 'Night', 'Night view and city lights everywhere'],
+            ] as const).map(([id, label, note]) => <Option key={id} on={lightingMode(sky) === id} label={label} note={note} role="radio" onClick={() => onChange({ ...sky, lighting: id, night: id !== 'day' })} />)}
           </ul>
           {sky.clouds && <p className="mt-2 text-[11px] text-secondary">Daily observation: {cloudsDate()} UTC. Satellite composite, not live video.</p>}
           <Heading className="mt-3">Earth detail</Heading>
