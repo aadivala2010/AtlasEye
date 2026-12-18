@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import type { GeoJSONSource, Map as MLMap, RasterTileSource } from 'maplibre-gl';
+import type { ErrorEvent as MapErrorEvent, GeoJSONSource, Map as MLMap, RasterTileSource } from 'maplibre-gl';
 import { trailGeometry, wrapLon, type Fix, type MeasureMode, type Place, type WeatherLayers } from '@/lib/explore';
 import { CYCLONE_TILES, type Radar } from '@/lib/weather';
 import { sourceStatus } from '@/lib/sources';
@@ -55,7 +55,7 @@ export default function ExploreLayers({ map, ...p }: ExploreMapProps & { map: ML
         lastOk.current[id] = Date.now(); sourceStatus(id === 'weather-cyclones' ? 'NHC forecast map' : 'RainViewer radar tiles', 600_000, 'ok');
       }
     };
-    const error = (e: { sourceId?: string }) => { if (e.sourceId?.startsWith('weather-')) sourceStatus(e.sourceId === 'weather-cyclones' ? 'NHC forecast map' : 'RainViewer radar tiles', 600_000, 'error'); };
+    const error = (e: MapErrorEvent) => { const id = (e as MapErrorEvent & { sourceId?: string }).sourceId; if (id?.startsWith('weather-')) sourceStatus(id === 'weather-cyclones' ? 'NHC forecast map' : 'RainViewer radar tiles', 600_000, 'error'); };
     map.on('sourcedata', health); map.on('error', error);
     return () => {
       map.off('sourcedata', health); map.off('error', error);

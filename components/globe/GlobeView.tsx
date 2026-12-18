@@ -368,12 +368,12 @@ const reveal = (p: number): ExpressionSpecification =>
 
 const AIRPORT_LAYERS = ['airport-areas', 'airport-runways', 'airports', 'airport-labels'];
 
-const SWEEP_LAYERS: [string, string[]][] = [
+const SWEEP_LAYERS = [
   ['cluster-glow', []],
   ['clusters', ['circle-opacity', 'circle-stroke-opacity']],
   ['cluster-count', ['icon-opacity']],
   ['pins', ['circle-opacity', 'circle-stroke-opacity']],
-];
+] as const;
 
 export default function GlobeView(props: Props) {
   const { ref, streams, focus, flights, flightId, initialCamera, reducedMotion, rotate, intro, bottomInset, sky, time, planet, sats, satId, follow } = props;
