@@ -40,7 +40,6 @@ interface Props {
   onToggleSnapshots(): void;
   sky: Sky;
   onSky(next: Sky): void;
-  onVisitPhotoCity(city: 'helsinki' | 'tokyo'): void;
   tools: Tool[];
   onTool(id: string): void;
 }
@@ -133,7 +132,7 @@ export default function Header(p: Props) {
           <button type="button" data-open-explore aria-pressed={p.tools.find((t) => t.id === 'explore')?.on ?? false}
             onClick={() => p.onTool('explore')} title="Explore: places, alerts and map tools (E)"
             className="min-h-9 shrink-0 rounded border border-accent-muted bg-accent-glow px-2 text-xs text-accent">Explore</button>
-          <SkyMenu sky={p.sky} onChange={p.onSky} onVisitCity={p.onVisitPhotoCity} />
+          <SkyMenu sky={p.sky} onChange={p.onSky} />
           <Search ref={p.searchRef} streams={p.streams} data={p.searchData} />
           <button
             type="button"

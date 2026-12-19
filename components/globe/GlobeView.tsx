@@ -24,14 +24,12 @@ import ExploreLayers, { type ExploreMapProps } from './ExploreLayers';
 import { sourceStatus } from '@/lib/sources';
 import IntelLayers from './IntelLayers';
 import type { IntelEvent } from '@/lib/intel';
-import type { ThreeDManager } from 'maplibre-gl-three';
 
 export interface Camera { lon: number; lat: number; zoom: number; bearing?: number; pitch?: number }
 export interface GlobeHandle {
   /** `travel` arcs out and back in across the planet (random, search); `near` is a short glide. */
   flyToStream(stream: Stream, mode: 'near' | 'travel'): void;
   flyTo(lon: number, lat: number, mode: 'near' | 'travel'): void;
-  flyToCity(city: 'helsinki' | 'tokyo'): void;
   stopRotation(): void;
   getCamera(): Camera | null;
   getBounds(): [number, number, number, number] | null;
@@ -210,20 +208,6 @@ const MIN_VIEW_DOT = Math.cos(9000 / 6371);
 /** Deepest level Esri still has real imagery for in the polar tile rows; at z4 they are flat filler. */
 const POLAR_Z = 3;
 
-type DetailedCity = 'tokyo' | 'helsinki';
-const CITY_TILESETS: Record<DetailedCity, string> = {
-  tokyo: 'https://api.plateauview.mlit.go.jp/datacatalog/3dtiles/13-bldg-lod2-texture-2025/tileset.json',
-  helsinki: 'https://kartta.hel.fi/3d/mesh/Helsinki_2024/tileset.json',
-};
-
-function detailedCity(map: MLMap): DetailedCity | null {
-  if (map.getZoom() < 14) return null;
-  const c = map.getCenter();
-  if (c.lng >= 139.68 && c.lng <= 139.85 && c.lat >= 35.62 && c.lat <= 35.75) return 'tokyo';
-  if (c.lng >= 24.83 && c.lng <= 25.25 && c.lat >= 60.12 && c.lat <= 60.30) return 'helsinki';
-  return null;
-}
-
 /** Satellite imagery, with a light OpenMapTiles overlay (borders, places) from whichever base style loaded. */
 function buildStyle(base: Base | null): StyleSpecification {
   const layers: LayerSpecification[] = [
@@ -384,12 +368,12 @@ const reveal = (p: number): ExpressionSpecification =>
 
 const AIRPORT_LAYERS = ['airport-areas', 'airport-runways', 'airports', 'airport-labels'];
 
-const SWEEP_LAYERS = [
+const SWEEP_LAYERS: [string, string[]][] = [
   ['cluster-glow', []],
   ['clusters', ['circle-opacity', 'circle-stroke-opacity']],
   ['cluster-count', ['icon-opacity']],
   ['pins', ['circle-opacity', 'circle-stroke-opacity']],
-] as const;
+];
 
 export default function GlobeView(props: Props) {
   const { ref, streams, focus, flights, flightId, initialCamera, reducedMotion, rotate, intro, bottomInset, sky, time, planet, sats, satId, follow } = props;
@@ -470,7 +454,7 @@ export default function GlobeView(props: Props) {
     const quality = cb.current.sky.quality ?? 'automatic';
     const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
     const modest = memory <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
-    const detailed = quality === 'enhanced' || quality === 'photorealistic' || (quality === 'automatic' && !modest);
+    const detailed = quality === 'enhanced' || (quality === 'automatic' && !modest);
     const ratio = Math.min(window.devicePixelRatio || 1, detailed ? 1.5 : 1);
     if (map.getPixelRatio() !== ratio) map.setPixelRatio(ratio);
     const z = map.getZoom();
@@ -503,13 +487,6 @@ export default function GlobeView(props: Props) {
     const visibility = on && detailed ? 'visible' : 'none';
     if (map.getLayer('buildings') && map.getLayoutProperty('buildings', 'visibility') !== visibility) {
       map.setLayoutProperty('buildings', 'visibility', visibility);
-    }
-    if (map.getLayer('buildings')) {
-      const city = quality === 'photorealistic' ? detailedCity(map) : null;
-      const opacity = city === 'tokyo' ? 0.32 : city === 'helsinki' ? 0.2 : 0.96;
-      if (map.getPaintProperty('buildings', 'fill-extrusion-opacity') !== opacity) {
-        map.setPaintProperty('buildings', 'fill-extrusion-opacity', opacity);
-      }
     }
     if (z < 4 && map.getBearing() !== 0 && !map.isMoving()) map.easeTo({ bearing: 0, duration: 400 });
   };
@@ -600,8 +577,6 @@ export default function GlobeView(props: Props) {
       const zoom = initialCamera?.zoom ?? fitZoom(el);
       const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
       const modest = navigator.hardwareConcurrency <= 4 || (memory !== undefined && memory <= 4);
-      // MapLibre 6's worker is a separate module; Next cannot resolve its package-relative URL.
-      ml.setWorkerUrl('/vendor/maplibre-gl-worker.mjs');
       registerSky(ml);
       map = new ml.Map({
         container: el,
@@ -1005,60 +980,6 @@ export default function GlobeView(props: Props) {
     // The map is created once; later prop changes are applied by the effects below.
   }, []);
 
-  // Stream open city tiles only for close views; mapped buildings fill any data gaps.
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!ready || !map || sky.quality !== 'photorealistic' || !sky.terrain) return;
-    let manager: ThreeDManager | null = null;
-    let loading = false;
-    let failedCity: DetailedCity | null = null;
-    let generation = 0;
-    let disposed = false;
-    let currentCity: DetailedCity | null = null;
-    const clear = () => {
-      generation++;
-      loading = false;
-      if (mapRef.current === map && map.getLayer('city-photogrammetry')) map.removeLayer('city-photogrammetry');
-      manager?.destroy();
-      manager = null;
-      currentCity = null;
-    };
-    const update = () => {
-      const city = detailedCity(map);
-      if (!city) { if (manager || loading) clear(); return; }
-      if (currentCity && currentCity !== city) clear();
-      if (manager || loading || failedCity === city) return;
-      loading = true;
-      currentCity = city;
-      const request = ++generation;
-      void (async () => {
-        let next: ThreeDManager | null = null;
-        try {
-          const { ThreeDManager } = await import('maplibre-gl-three');
-          next = new ThreeDManager();
-          await next.init();
-          if (disposed || request !== generation || detailedCity(map) !== city) { next.destroy(); return; }
-          const layer = next.createLayer({ id: 'city-photogrammetry' });
-          map.addLayer(layer, 'events');
-          manager = next;
-          await layer.load3dTiles({ tilesetUrl: CITY_TILESETS[city] });
-          if (disposed || request !== generation) return;
-        } catch (error) {
-          if (request === generation && !disposed) {
-            failedCity = city;
-            console.warn(`${city} textured city tiles unavailable; keeping mapped buildings.`, error);
-            clear();
-          } else next?.destroy();
-        } finally {
-          if (request === generation) loading = false;
-        }
-      })();
-    };
-    map.on('moveend', update);
-    update();
-    return () => { disposed = true; map.off('moveend', update); clear(); };
-  }, [ready, sky.quality, sky.terrain]);
-
   // ── pins ───────────────────────────────────────────────────────────────────
   useEffect(() => {
     const map = mapRef.current;
@@ -1284,15 +1205,6 @@ export default function GlobeView(props: Props) {
       const map = mapRef.current;
       if (map) fly(map, lon, lat, mode);
       else pendingFly.current = [lon, lat, mode];
-    },
-    flyToCity(city) {
-      const map = mapRef.current;
-      if (!map) return;
-      rotating.current = false;
-      const target = city === 'helsinki' ? [24.942, 60.17] : [139.77, 35.69];
-      const camera = { center: target as [number, number], zoom: 15.2, pitch: 55, bearing: 0 };
-      if (flyOpts.current.reducedMotion) map.jumpTo(camera);
-      else map.flyTo({ ...camera, duration: 2000, curve: 1.6, essential: true });
     },
   }), []);
 

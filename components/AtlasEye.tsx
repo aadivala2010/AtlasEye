@@ -491,7 +491,6 @@ export default function AtlasEye({ starfield }: { starfield: ReactNode }) {
         onToggleSnapshots={() => setSnapshots((v) => !v)}
         sky={sky}
         onSky={setSky}
-        onVisitPhotoCity={(city) => globe.current?.flyToCity(city)}
         tools={tools}
         onTool={onTool}
         onPick={(s) => select(s, 'travel')}
@@ -669,8 +668,6 @@ export default function AtlasEye({ starfield }: { starfield: ReactNode }) {
           (layers.radio || station) && 'Radio: Radio Browser',
           other?.kind === 'dossier' && 'Open-Meteo (CC BY 4.0) · Wikipedia · Panoramax',
           sky.terrain && 'Terrain: Mapzen',
-          sky.terrain && sky.quality === 'photorealistic' && 'Tokyo 3D buildings: Project PLATEAU / MLIT (P.D.L. 1.0)',
-          sky.terrain && sky.quality === 'photorealistic' && 'Helsinki 3D mesh: City of Helsinki (CC BY 4.0)',
           weather.alerts && 'Warnings: NOAA NWS (U.S.)',
           weather.cyclones && 'Forecast tracks: NHC / CPHC',
           weather.radar && 'Radar: RainViewer',

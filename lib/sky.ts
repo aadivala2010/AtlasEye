@@ -33,7 +33,7 @@ export interface Sky {
   /** 3D terrain and buildings once zoomed in. */
   terrain: boolean;
   /** Automatic keeps detailed geometry off memory-constrained devices. */
-  quality?: 'standard' | 'enhanced' | 'photorealistic' | 'automatic';
+  quality?: 'standard' | 'enhanced' | 'automatic';
 }
 
 /** Mapzen/AWS Terrarium elevation tiles: open, no key, CORS-enabled. */
